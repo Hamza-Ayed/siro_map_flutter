@@ -5,3 +5,4 @@ example/pubspec.lock
 example/.flutter-plugins-dependencies
 build/
 .DS_Store
+pubspec_overrides.yaml

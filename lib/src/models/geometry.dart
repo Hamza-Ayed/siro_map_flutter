@@ -1,7 +1,7 @@
 // وظيفة الملف: تنفيذ أو إعداد geometry ضمن هذا الجزء من المشروع.
 import 'dart:ui' show Offset, Color;
 import 'package:flutter/foundation.dart' show VoidCallback, ValueChanged;
-import 'package:maplibre_gl/maplibre_gl.dart' as mgl;
+import 'package:siro_gl/siro_gl.dart' as mgl;
 import 'bitmap.dart';
 import 'info_window.dart';
 

@@ -1,4 +1,15 @@
-## Unreleased
+## 1.1.0 (2026-12-04)
+
+* **Engine:** the map now renders with the Siro native engine (`siro_gl` 1.0.0-beta.2, 3D terrain) instead of `maplibre_gl`.
+
+* **Fix (2026-12-04):** `drawRoute` never drew anything: it read `data.points` as a list of `{lat,lng}`, but the API
+  returns a flat object with `points` as an encoded polyline. It now decodes it with `PolylineUtils.decode`.
+* **Fix:** `getDirections`/`drawRoute` default profile is now `car` (`driving`, `walking`, `cycling` are accepted by
+  the server as aliases; before this the server silently routed every one of them as a car).
+* **Fix:** `reverseGeocode` and `searchPlaces` were rejected with 400 (`property api_key should not exist`). The key
+  now goes in the `x-api-key` header only (the server also accepts `?api_key=` again, for apps already released).
+* **Fix:** `Siro3DMap` takes an optional `apiKey`, added to requests to `*.intaleqapp.com` so the place layers load
+  inside the WebView (the tile gate answers 401 to a WebView without a key).
 
 * **Telemetry (Mandatory & Automatic):** Telemetry is now mandatory and enabled by default (`_enabled = true`).
   `SiroTelemetryService.initialize` makes `consentGranted` optional (defaults to `true`) and auto-generates

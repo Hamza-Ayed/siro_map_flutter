@@ -2,8 +2,8 @@
 name: siro_map
 description: >
   Premium Flutter SDK for Siro Maps Platform (Jordan, Syria & MENA).
-  A drop-in Google Maps Flutter replacement backed by MapLibre GL.
-version: 1.0.0
+  A drop-in Google Maps Flutter replacement on the Siro native engine (siro_gl).
+version: 1.1.0
 homepage: https://intaleqapp.com
 repository: https://github.com/Hamza-Ayed/siro_map_flutter
 issue_tracker: https://github.com/Hamza-Ayed/siro_map_flutter/issues
@@ -16,7 +16,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  maplibre_gl: ^0.25.0
+  # Siro native engine (MapLibre Native fork with 3D terrain), in place of maplibre_gl.
+  siro_gl: ^1.0.0-beta.2
   http: ^1.2.0
   shared_preferences: ^2.5.5
   webview_flutter: ^4.14.1
@@ -33,3 +34,4 @@ flutter:
     - assets/style_dark.json
     - assets/style-satellite.json
     - assets/style-3d-terrain.json
+

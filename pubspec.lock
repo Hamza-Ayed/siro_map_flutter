@@ -168,38 +168,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.1.1"
-  maplibre_gl:
-    dependency: "direct main"
-    description:
-      name: maplibre_gl
-      sha256: d9773555ae4ebab94bbc3ae2176b077cfda486ec729eefe01e1613f164cb8410
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.25.0"
-  maplibre_gl_platform_interface:
-    dependency: transitive
-    description:
-      name: maplibre_gl_platform_interface
-      sha256: bd7de401dea24dd7e8a6f2fa736ddee7dbbee3e24a9027f0afdd619994702047
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.25.0"
-  maplibre_gl_web:
-    dependency: transitive
-    description:
-      name: maplibre_gl_web
-      sha256: af0e48bf96e8dd99f8b958a1953126971eb8a0527b9735441d4f24df3913f5a2
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.25.0"
   matcher:
     dependency: transitive
     description:
       name: matcher
-      sha256: dc0b7dc7651697ea4ff3e69ef44b0407ea32c487a39fff6a4004fa585e901861
+      sha256: "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
       url: "https://pub.dev"
     source: hosted
-    version: "0.12.19"
+    version: "0.12.20"
   material_color_utilities:
     dependency: transitive
     description:
@@ -212,10 +188,10 @@ packages:
     dependency: transitive
     description:
       name: meta
-      sha256: "1741988757a65eb6b36abe716829688cf01910bbf91c34354ff7ec1c3de2b349"
+      sha256: "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
       url: "https://pub.dev"
     source: hosted
-    version: "1.18.0"
+    version: "1.19.0"
   package_config:
     dependency: transitive
     description:
@@ -344,6 +320,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.1"
+  siro_gl:
+    dependency: "direct main"
+    description:
+      name: siro_gl
+      sha256: "8816cde14f73eebca6c83776a9e083b8d3fb2b577de480523158a142c7793071"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0-beta.2"
+  siro_gl_platform_interface:
+    dependency: transitive
+    description:
+      name: siro_gl_platform_interface
+      sha256: "0578baba1873d926d49c48f16824679ff6db5d3fe0405cc1c9a73b4df1ce0334"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0-beta.2"
+  siro_gl_web:
+    dependency: transitive
+    description:
+      name: siro_gl_web
+      sha256: "2be42e7660cd80fb87b0b1ab49c30f80ab22a65522680536ec81e0704c383812"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0-beta.2"
   sky_engine:
     dependency: transitive
     description: flutter
@@ -393,10 +393,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: "949a932224383300f01be9221c39180316445ecb8e7547f70a41a35bf421fb9e"
+      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.11"
+    version: "0.7.12"
   typed_data:
     dependency: transitive
     description:
@@ -409,10 +409,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: d530bd74fea330e6e364cda7a85019c434070188383e1cd8d9777ee586914c5b
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.0"
+    version: "2.4.4"
   vm_service:
     dependency: transitive
     description:

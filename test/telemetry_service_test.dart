@@ -170,4 +170,32 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     expect(await SiroTelemetryService.loadOrCreateInstallId(), isNot(first));
   });
+
+  // SiroMap تستدعي initialize بلا معرّف: كان كل فتح للتطبيق يعطي الشريك سائقاً جديداً.
+  test('initialize without an install id uses the saved one, also for points recorded before it loads', () async {
+    SharedPreferences.setMockInitialValues({'siro_telemetry_install_id': 'saved-install'});
+    service.resetForTesting();
+    service.initialize(apiKey: 'test-key');
+
+    service.recordPosition(latitude: 32.1, longitude: 36.1, speedKmH: 40, heading: 0, now: t0);
+    await pumpEventQueue();
+
+    expect(service.installId, 'saved-install');
+    expect(service.bufferedPoints.single.driverId, 'saved-install');
+  });
+
+  test('the install id stays the same across app launches', () async {
+    SharedPreferences.setMockInitialValues({});
+    service.resetForTesting();
+    service.initialize(apiKey: 'test-key');
+    await pumpEventQueue();
+    final firstLaunch = service.installId;
+
+    service.resetForTesting(); // next launch, same storage
+    service.initialize(apiKey: 'test-key');
+    await pumpEventQueue();
+
+    expect(firstLaunch, isNotEmpty);
+    expect(service.installId, firstLaunch);
+  });
 }

@@ -6,7 +6,7 @@
 library siro_map;
 
 // Re-export core MapLibre primitives under familiar names
-export 'package:maplibre_gl/maplibre_gl.dart'
+export 'package:siro_gl/siro_gl.dart'
     show
         LatLng,
         LatLngBounds,

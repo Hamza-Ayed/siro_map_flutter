@@ -1,8 +1,8 @@
 {
   "version": 8,
-  "name": "Siro Sovereign 3D Topographic & Terrain Style (خريطة التضاريس ثلاثية الأبعاد السيادية)",
+  "name": "Intaleq Sovereign 3D Topographic & Terrain Style (خريطة التضاريس ثلاثية الأبعاد السيادية)",
   "metadata": {
-    "brand": "Siro",
+    "brand": "Intaleq",
     "version": "3.5.0-terrain-3d",
     "description": "High-fidelity Sovereign 3D Topographic Style with DEM terrain displacement, dynamic hillshading, contour lines, and 3D architectural extrusions"
   },
@@ -18,11 +18,12 @@
     "terrain-dem": {
       "type": "raster-dem",
       "tiles": [
+        "https://map-saas.intaleqapp.com/api/tactical/dem/{z}/{x}/{y}.png",
         "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
       ],
       "encoding": "terrarium",
       "tileSize": 256,
-      "maxzoom": 15
+      "maxzoom": 11
     },
     "satellite-base-imagery": {
       "type": "raster",
@@ -31,7 +32,7 @@
       ],
       "tileSize": 256,
       "maxzoom": 19,
-      "attribution": "© Siro Sovereign Earth Observation Engine"
+      "attribution": "© Intaleq Sovereign Earth Observation Engine"
     },
     "local-osm-polygons": {
       "type": "vector",
@@ -39,7 +40,7 @@
         "https://tiles.intaleqapp.com/planet_osm_polygon/{z}/{x}/{y}"
       ],
       "maxzoom": 14,
-      "attribution": "© Siro | © OpenStreetMap contributors"
+      "attribution": "© Intaleq | © OpenStreetMap contributors"
     },
     "local-osm-lines": {
       "type": "vector",
@@ -83,44 +84,13 @@
       "minzoom": 8,
       "maxzoom": 18
     },
-    "places_syria": {
+    "places_golden": {
       "type": "vector",
       "tiles": [
-        "https://tiles.intaleqapp.com/places_syria/{z}/{x}/{y}"
+        "https://tiles.intaleqapp.com/places_golden/{z}/{x}/{y}"
       ],
-      "maxzoom": 14,
-      "bounds": [
-        35.5,
-        32.3,
-        42.4,
-        37.3
-      ]
-    },
-    "places_egypt": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/places_egypt/{z}/{x}/{y}"
-      ],
-      "maxzoom": 14,
-      "bounds": [
-        24.5,
-        21.5,
-        37,
-        32
-      ]
-    },
-    "places_iraq": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/places_iraq/{z}/{x}/{y}"
-      ],
-      "maxzoom": 14,
-      "bounds": [
-        38.7,
-        29,
-        48.8,
-        37.5
-      ]
+      "minzoom": 11,
+      "maxzoom": 18
     }
   },
   "layers": [
@@ -139,7 +109,7 @@
         "visibility": "visible"
       },
       "paint": {
-        "raster-opacity": 1.0,
+        "raster-opacity": 1,
         "raster-saturation": 0.05
       }
     },
@@ -156,7 +126,7 @@
         "hillshade-shadow-color": "#000000",
         "hillshade-highlight-color": "#ffffff",
         "hillshade-accent-color": "#1e293b",
-        "hillshade-exaggeration": 0.45
+        "hillshade-exaggeration": 0.35
       }
     },
     {
@@ -635,7 +605,7 @@
       "source-layer": "overture_building",
       "minzoom": 15,
       "layout": {
-        "visibility": "none"
+        "visibility": "visible"
       },
       "paint": {
         "fill-color": "#0f172a",
@@ -654,7 +624,7 @@
       "source-layer": "overture_building",
       "minzoom": 15,
       "layout": {
-        "visibility": "none"
+        "visibility": "visible"
       },
       "paint": {
         "fill-extrusion-color": [
@@ -860,15 +830,310 @@
       }
     },
     {
-      "id": "places-syria-labels",
+      "id": "places-golden-tier1",
       "type": "symbol",
-      "source": "places_syria",
-      "source-layer": "places_syria",
-      "minzoom": 9,
+      "source": "places_golden",
+      "source-layer": "places_golden",
+      "minzoom": 13,
       "filter": [
-        "!in",
-        "category",
-        "street"
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "kind"
+          ],
+          "street"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "category_key"
+          ],
+          [
+            "literal",
+            [
+              "hospital",
+              "clinic",
+              "pharmacy",
+              "police",
+              "transport",
+              "worship",
+              "school",
+              "university",
+              "fuel"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "category_key"
+          ],
+          "hospital",
+          "hospital",
+          "clinic",
+          "hospital",
+          "pharmacy",
+          "pharmacy",
+          "police",
+          "police",
+          "transport",
+          "train",
+          "worship",
+          "tourist",
+          "school",
+          "tourist",
+          "university",
+          "tourist",
+          "fuel",
+          "shop",
+          ""
+        ],
+        "icon-size": 0.9,
+        "icon-optional": true,
+        "text-optional": false,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_ar"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Arabic Bold",
+          "Open Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          9.5,
+          15,
+          11,
+          17,
+          13
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.9
+        ],
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "popularity_score"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#1c1917",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 2.2
+      }
+    },
+    {
+      "id": "places-golden-tier2",
+      "type": "symbol",
+      "source": "places_golden",
+      "source-layer": "places_golden",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "kind"
+          ],
+          "street"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "category_key"
+          ],
+          [
+            "literal",
+            [
+              "restaurant",
+              "cafe",
+              "bakery",
+              "supermarket",
+              "mall",
+              "shop",
+              "bank",
+              "exchange",
+              "hotel",
+              "tourism",
+              "kindergarten",
+              "car_service"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "category_key"
+          ],
+          "restaurant",
+          "restaurant",
+          "cafe",
+          "cafe",
+          "bakery",
+          "shop",
+          "supermarket",
+          "shop",
+          "mall",
+          "shop",
+          "shop",
+          "shop",
+          "bank",
+          "shop",
+          "exchange",
+          "shop",
+          "hotel",
+          "tourist",
+          "tourism",
+          "tourist",
+          "kindergarten",
+          "tourist",
+          "car_service",
+          "shop",
+          ""
+        ],
+        "icon-size": 0.9,
+        "icon-optional": true,
+        "text-optional": false,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_ar"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Arabic Bold",
+          "Open Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          9.5,
+          15,
+          11,
+          17,
+          13
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.9
+        ],
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "popularity_score"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#1c1917",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 2.2
+      }
+    },
+    {
+      "id": "places-golden-labels",
+      "type": "symbol",
+      "source": "places_golden",
+      "source-layer": "places_golden",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "kind"
+          ],
+          "street"
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "category_key"
+            ],
+            [
+              "literal",
+              [
+                "hospital",
+                "clinic",
+                "pharmacy",
+                "police",
+                "transport",
+                "worship",
+                "school",
+                "university",
+                "fuel",
+                "restaurant",
+                "cafe",
+                "bakery",
+                "supermarket",
+                "mall",
+                "shop",
+                "bank",
+                "exchange",
+                "hotel",
+                "tourism",
+                "kindergarten",
+                "car_service"
+              ]
+            ]
+          ]
+        ]
       ],
       "layout": {
         "text-field": [
@@ -895,15 +1160,27 @@
           [
             "zoom"
           ],
-          9,
-          10,
           13,
-          13,
-          16,
-          15
+          9.5,
+          15,
+          11,
+          17,
+          13
         ],
-        "text-padding": 16,
-        "text-allow-overlap": false
+        "text-padding": 8,
+        "text-allow-overlap": false,
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "popularity_score"
+            ],
+            0
+          ]
+        ],
+        "text-max-width": 7
       },
       "paint": {
         "text-color": "#1c1917",
@@ -914,6 +1191,6 @@
   ],
   "terrain": {
     "source": "terrain-dem",
-    "exaggeration": 2.0
+    "exaggeration": 2
   }
 }
