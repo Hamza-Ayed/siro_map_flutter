@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:maplibre_gl/maplibre_gl.dart' as mgl;
+import 'package:siro_gl/siro_gl.dart' as mgl;
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// وحدة التحكم التفاعلية بمحرك التضاريس ثلاثية الأبعاد السيادي
@@ -156,6 +156,10 @@ class Siro3DMap extends StatefulWidget {
   final bool showContours;
   final bool showBuildings;
   final String? customStyleUrl;
+
+  /// Siro API key. Sent with requests to *.intaleqapp.com (tiles, style, fonts)
+  /// so gated layers such as place names load inside the WebView.
+  final String? apiKey;
   final mgl.LatLng? userLocation;
   final double userHeading;
   final bool followUser;
@@ -178,6 +182,7 @@ class Siro3DMap extends StatefulWidget {
     this.showContours = true,
     this.showBuildings = false, // Turned OFF by default so roads & terrain are unobstructed
     this.customStyleUrl,
+    this.apiKey,
     this.userLocation,
     this.userHeading = 0.0,
     this.followUser = true,
@@ -356,6 +361,7 @@ class _Siro3DMapState extends State<Siro3DMap> {
     required bool showContours,
     required bool showBuildings,
   }) {
+    final keyJson = jsonEncode(widget.apiKey ?? '');
     return '''
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -424,6 +430,14 @@ class _Siro3DMapState extends State<Siro3DMap> {
       pitch: $pitch,
       bearing: $bearing,
       maxPitch: 85,
+      // بوابة البلاطات ترفض طلب المتصفح/WebView بلا مفتاح (401) لطبقات الأماكن، فنضيفه لنطاقاتنا فقط
+      transformRequest: function (url) {
+        var k = $keyJson;
+        if (k && /^https:\\/\\/[^\\/]*intaleqapp\\.com\\//.test(url) && !/[?&](key|api_key)=/.test(url)) {
+          return { url: url + (url.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(k) };
+        }
+        return { url: url };
+      },
       canvasContextAttributes: { antialias: true, preserveDrawingBuffer: false }
     });
 

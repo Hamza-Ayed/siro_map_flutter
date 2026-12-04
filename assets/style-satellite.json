@@ -1,10 +1,10 @@
 {
   "version": 8,
-  "name": "Siro Satellite Hybrid",
+  "name": "Intaleq Satellite Hybrid",
   "metadata": {
-    "brand": "Siro",
+    "brand": "Intaleq",
     "version": "2.0.0",
-    "description": "Google + OSM hybrid style with 3D buildings, railways, subway, waterways, and Siro brand palette"
+    "description": "Google + OSM hybrid style with 3D buildings, railways, subway, waterways, and Intaleq brand palette"
   },
   "center": [
     36.276008,
@@ -13,29 +13,13 @@
   "zoom": 15,
   "glyphs": "https://cdn.protomaps.com/fonts/pbf/{fontstack}/{range}.pbf",
   "sources": {
-    "coastal-water-simplified": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/coastal_water_simplified/{z}/{x}/{y}"
-      ],
-      "maxzoom": 18,
-      "attribution": "© OpenStreetMap contributors"
-    },
-    "coastal-water-full": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/coastal_water_full/{z}/{x}/{y}"
-      ],
-      "maxzoom": 18,
-      "attribution": "© OpenStreetMap contributors"
-    },
     "local-osm-polygons": {
       "type": "vector",
       "tiles": [
         "https://tiles.intaleqapp.com/planet_osm_polygon/{z}/{x}/{y}"
       ],
       "maxzoom": 14,
-      "attribution": "© Siro | © OpenStreetMap contributors"
+      "attribution": "© Intaleq | © OpenStreetMap contributors"
     },
     "local-osm-lines": {
       "type": "vector",
@@ -50,45 +34,6 @@
         "https://tiles.intaleqapp.com/planet_osm_point/{z}/{x}/{y}"
       ],
       "maxzoom": 14
-    },
-    "places_egypt": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/places_egypt/{z}/{x}/{y}"
-      ],
-      "maxzoom": 14,
-      "bounds": [
-        24.5,
-        21.5,
-        37,
-        32
-      ]
-    },
-    "places_syria": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/places_syria/{z}/{x}/{y}"
-      ],
-      "maxzoom": 14,
-      "bounds": [
-        35.5,
-        32.3,
-        42.4,
-        37.4
-      ]
-    },
-    "places_jordan": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/places_jordan/{z}/{x}/{y}"
-      ],
-      "maxzoom": 14,
-      "bounds": [
-        34.8,
-        29.1,
-        39.4,
-        33.5
-      ]
     },
     "overture_buildings": {
       "type": "vector",
@@ -112,19 +57,6 @@
       "minzoom": 8,
       "maxzoom": 18
     },
-    "places_iraq": {
-      "type": "vector",
-      "tiles": [
-        "https://tiles.intaleqapp.com/places_iraq/{z}/{x}/{y}"
-      ],
-      "maxzoom": 14,
-      "bounds": [
-        38.7,
-        29,
-        48.7,
-        37.5
-      ]
-    },
     "terrain-dem": {
       "type": "raster-dem",
       "tiles": [
@@ -134,6 +66,14 @@
       "tileSize": 256,
       "maxzoom": 15
     },
+    "opentopo-contours": {
+      "type": "raster",
+      "tiles": [
+        "https://tile.opentopomap.org/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "maxzoom": 17
+    },
     "esri-satellite": {
       "type": "raster",
       "tiles": [
@@ -141,26 +81,15 @@
       ],
       "tileSize": 256,
       "maxzoom": 19,
-      "attribution": "© Esri, Maxar, Earthstar Geographics"
+      "attribution": "© Intaleq Sovereign Earth Observation Engine"
     },
-    "regional_place_names": {
+    "places_golden": {
       "type": "vector",
       "tiles": [
-        "https://tiles.intaleqapp.com/regional_place_names/{z}/{x}/{y}"
+        "https://tiles.intaleqapp.com/places_golden/{z}/{x}/{y}"
       ],
-      "minzoom": 13,
-      "maxzoom": 14,
-      "attribution": "© OpenStreetMap contributors · Overture Maps"
-    },
-    "opentopo-contours": {
-      "type": "raster",
-      "tiles": [
-        "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
-        "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
-        "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"
-      ],
-      "tileSize": 256,
-      "maxzoom": 17
+      "minzoom": 11,
+      "maxzoom": 18
     }
   },
   "layers": [
@@ -189,24 +118,23 @@
         "visibility": "visible"
       },
       "paint": {
-        "hillshade-shadow-color": "#000000",
+        "hillshade-shadow-color": "#0f172a",
         "hillshade-highlight-color": "#ffffff",
-        "hillshade-accent-color": "#1e293b",
-        "hillshade-exaggeration": 1.0
+        "hillshade-accent-color": "#334155",
+        "hillshade-exaggeration": 0.85
       }
     },
     {
-      "id": "opentopo-contour-lines",
+      "id": "topographic-contours",
       "type": "raster",
       "source": "opentopo-contours",
       "minzoom": 8,
-      "maxzoom": 18,
-      "paint": {
-        "raster-opacity": 0.45,
-        "raster-contrast": 0.25
-      },
+      "maxzoom": 17,
       "layout": {
-        "visibility": "visible"
+        "visibility": "none"
+      },
+      "paint": {
+        "raster-opacity": 0.55
       }
     },
     {
@@ -624,28 +552,6 @@
       }
     },
     {
-      "id": "coastal-ocean-simplified",
-      "type": "fill",
-      "source": "coastal-water-simplified",
-      "source-layer": "coastal_water_simplified",
-      "maxzoom": 10,
-      "paint": {
-        "fill-color": "#A9D5E8",
-        "fill-opacity": 0.05
-      }
-    },
-    {
-      "id": "coastal-ocean-full",
-      "type": "fill",
-      "source": "coastal-water-full",
-      "source-layer": "coastal_water_full",
-      "minzoom": 10,
-      "paint": {
-        "fill-color": "#A9D5E8",
-        "fill-opacity": 0.05
-      }
-    },
-    {
       "id": "water-polygon",
       "type": "fill",
       "source": "local-osm-polygons",
@@ -657,24 +563,12 @@
           "natural",
           "water",
           "lake",
-          "bay",
-          "strait",
-          "lagoon"
+          "bay"
         ],
         [
-          "in",
-          "water",
-          "sea",
-          "ocean",
-          "lagoon",
-          "tidal",
-          "reservoir"
-        ],
-        [
-          "in",
+          "==",
           "waterway",
-          "riverbank",
-          "tidal_channel"
+          "riverbank"
         ],
         [
           "in",
@@ -705,24 +599,12 @@
           "natural",
           "water",
           "lake",
-          "bay",
-          "strait",
-          "lagoon"
+          "bay"
         ],
         [
-          "in",
-          "water",
-          "sea",
-          "ocean",
-          "lagoon",
-          "tidal",
-          "reservoir"
-        ],
-        [
-          "in",
+          "==",
           "waterway",
-          "riverbank",
-          "tidal_channel"
+          "riverbank"
         ],
         [
           "in",
@@ -798,11 +680,9 @@
       "filter": [
         "all",
         [
-          "in",
+          "==",
           "waterway",
-          "river",
-          "canal",
-          "tidal_channel"
+          "river"
         ],
         [
           "!=",
@@ -1130,130 +1010,6 @@
           16,
           6
         ]
-      }
-    },
-    {
-      "id": "osm-power-lines",
-      "type": "line",
-      "source": "local-osm-lines",
-      "source-layer": "planet_osm_line",
-      "minzoom": 10,
-      "filter": [
-        "all",
-        [
-          "in",
-          "power",
-          "line",
-          "minor_line",
-          "cable"
-        ],
-        [
-          "any",
-          [
-            "!has",
-            "location"
-          ],
-          [
-            "in",
-            "location",
-            "overground",
-            "overhead",
-            "rooftop"
-          ]
-        ]
-      ],
-      "paint": {
-        "line-color": [
-          "match",
-          [
-            "get",
-            "power"
-          ],
-          "line",
-          "#77716b",
-          "minor_line",
-          "#918b83",
-          "#858079"
-        ],
-        "line-width": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          0.45,
-          13,
-          0.8,
-          16,
-          1.25,
-          18,
-          1.7
-        ],
-        "line-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          0.45,
-          14,
-          0.72,
-          17,
-          0.9
-        ]
-      }
-    },
-    {
-      "id": "osm-power-facilities",
-      "type": "fill",
-      "source": "local-osm-polygons",
-      "source-layer": "planet_osm_polygon",
-      "minzoom": 10,
-      "filter": [
-        "in",
-        "power",
-        "plant",
-        "generator"
-      ],
-      "paint": {
-        "fill-color": [
-          "match",
-          [
-            "get",
-            "power"
-          ],
-          "plant",
-          "#d7c8df",
-          "generator",
-          "#e6d9bf",
-          "#d8d0c4"
-        ],
-        "fill-opacity": 0.48,
-        "fill-outline-color": "#8b758e"
-      }
-    },
-    {
-      "id": "osm-power-substations",
-      "type": "fill",
-      "source": "local-osm-polygons",
-      "source-layer": "planet_osm_polygon",
-      "minzoom": 13,
-      "filter": [
-        "in",
-        "power",
-        "substation",
-        "switchgear"
-      ],
-      "paint": {
-        "fill-color": "#d9cbdc",
-        "fill-opacity": 0.48,
-        "fill-outline-color": "#8b758e"
       }
     },
     {
@@ -1772,8 +1528,7 @@
           12
         ],
         "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": 0.85,
-        "fill-extrusion-vertical-gradient": true
+        "fill-extrusion-opacity": 0.85
       }
     },
     {
@@ -1855,8 +1610,7 @@
           0.6,
           16,
           0.9
-        ],
-        "fill-extrusion-vertical-gradient": true
+        ]
       }
     },
     {
@@ -2375,520 +2129,6 @@
       }
     },
     {
-      "id": "poi-hospital",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 13,
-      "filter": [
-        "==",
-        "amenity",
-        "hospital"
-      ],
-      "layout": {
-        "icon-image": "hospital",
-        "icon-size": 1,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 11,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-allow-overlap": false
-      },
-      "paint": {
-        "text-color": "#C0392B",
-        "text-halo-color": "white",
-        "text-halo-width": 2
-      }
-    },
-    {
-      "id": "poi-pharmacy",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 15,
-      "filter": [
-        "==",
-        "amenity",
-        "pharmacy"
-      ],
-      "layout": {
-        "icon-image": "pharmacy",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#1A7A3C",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "poi-place-of-worship",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 14,
-      "filter": [
-        "==",
-        "amenity",
-        "place_of_worship"
-      ],
-      "layout": {
-        "icon-image": "tourist",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 11,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#1A6B3A",
-        "text-halo-color": "white",
-        "text-halo-width": 2
-      }
-    },
-    {
-      "id": "poi-restaurant-cafe",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "in",
-        "amenity",
-        "restaurant",
-        "cafe",
-        "fast_food"
-      ],
-      "layout": {
-        "icon-image": [
-          "match",
-          [
-            "get",
-            "amenity"
-          ],
-          "cafe",
-          "cafe",
-          "restaurant"
-        ],
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#3D4A5C",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "poi-school",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 14,
-      "filter": [
-        "in",
-        "amenity",
-        "school",
-        "university",
-        "college"
-      ],
-      "layout": {
-        "icon-image": "college",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 11,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#5A4A8A",
-        "text-halo-color": "white",
-        "text-halo-width": 2
-      }
-    },
-    {
-      "id": "poi-transit-station",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 12,
-      "filter": [
-        "any",
-        [
-          "==",
-          "railway",
-          "station"
-        ],
-        [
-          "==",
-          "railway",
-          "halt"
-        ],
-        [
-          "==",
-          "railway",
-          "tram_stop"
-        ],
-        [
-          "==",
-          "station",
-          "subway"
-        ],
-        [
-          "==",
-          "amenity",
-          "bus_station"
-        ]
-      ],
-      "layout": {
-        "icon-image": "rail",
-        "icon-size": 1,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 11,
-        "text-offset": [
-          0,
-          1.4
-        ],
-        "text-anchor": "top",
-        "text-allow-overlap": false
-      },
-      "paint": {
-        "text-color": "#CC2233",
-        "text-halo-color": "rgba(255,255,255,0.95)",
-        "text-halo-width": 2
-      }
-    },
-    {
-      "id": "poi-shop",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "all",
-        [
-          "has",
-          "shop"
-        ],
-        [
-          "!in",
-          "shop",
-          "vacant",
-          "no"
-        ]
-      ],
-      "layout": {
-        "icon-image": "shop",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#7B3FA0",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "poi-police",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 15,
-      "filter": [
-        "in",
-        "amenity",
-        "police",
-        "fire_station"
-      ],
-      "layout": {
-        "icon-image": "police",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#2F5AA8",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "poi-bank",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "in",
-        "amenity",
-        "bank",
-        "bureau_de_change",
-        "atm"
-      ],
-      "layout": {
-        "icon-image": "shop",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#2E6B4F",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "poi-fuel",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 14,
-      "filter": [
-        "==",
-        "amenity",
-        "fuel"
-      ],
-      "layout": {
-        "icon-image": "shop",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#B5651D",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "poi-hotel",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "in",
-        "tourism",
-        "hotel",
-        "motel",
-        "guest_house",
-        "hostel"
-      ],
-      "layout": {
-        "icon-image": "tourist",
-        "icon-size": 0.8,
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": 10,
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top"
-      },
-      "paint": {
-        "text-color": "#8A5A8A",
-        "text-halo-color": "white",
-        "text-halo-width": 1.5
-      }
-    },
-    {
       "id": "place-labels-area",
       "type": "symbol",
       "source": "local-osm-polygons",
@@ -2935,929 +2175,6 @@
         "text-color": "#34495E",
         "text-halo-color": "rgba(255,255,255,0.85)",
         "text-halo-width": 2
-      }
-    },
-    {
-      "id": "places-egypt-major",
-      "type": "symbol",
-      "source": "places_egypt",
-      "source-layer": "places_egypt",
-      "minzoom": 11,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "source",
-          "osm_point",
-          "osm_polygon"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          11,
-          10,
-          16,
-          14
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 14,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            70
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#1E293B",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 2.2
-      }
-    },
-    {
-      "id": "places-egypt-medium",
-      "type": "symbol",
-      "source": "places_egypt",
-      "source-layer": "places_egypt",
-      "minzoom": 13,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "source",
-          "osm_point",
-          "osm_polygon"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          45
-        ],
-        [
-          "<",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          9.5,
-          16,
-          12.5
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 12,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            50
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#334155",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.8
-      }
-    },
-    {
-      "id": "places-egypt-local",
-      "type": "symbol",
-      "source": "places_egypt",
-      "source-layer": "places_egypt",
-      "minzoom": 15,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "source",
-          "osm_point",
-          "osm_polygon"
-        ],
-        [
-          "<",
-          "popularity_score",
-          45
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          9,
-          18,
-          12
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 10,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            25
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#475569",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "places-jordan-major",
-      "type": "symbol",
-      "source": "places_jordan",
-      "source-layer": "places_jordan",
-      "minzoom": 10,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          10,
-          16,
-          14
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 14,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            70
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#1E293B",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 2.2
-      }
-    },
-    {
-      "id": "places-jordan-medium",
-      "type": "symbol",
-      "source": "places_jordan",
-      "source-layer": "places_jordan",
-      "minzoom": 13,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          45
-        ],
-        [
-          "<",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          9.5,
-          16,
-          12.5
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 12,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            50
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#334155",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.8
-      }
-    },
-    {
-      "id": "places-jordan-local",
-      "type": "symbol",
-      "source": "places_jordan",
-      "source-layer": "places_jordan",
-      "minzoom": 15,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          "<",
-          "popularity_score",
-          45
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          9,
-          18,
-          12
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 10,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            25
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#475569",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "places-syria-major",
-      "type": "symbol",
-      "source": "places_syria",
-      "source-layer": "places_syria",
-      "minzoom": 10,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          10,
-          16,
-          14
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 14,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            70
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#1E293B",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 2.2
-      }
-    },
-    {
-      "id": "places-syria-medium",
-      "type": "symbol",
-      "source": "places_syria",
-      "source-layer": "places_syria",
-      "minzoom": 13,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          45
-        ],
-        [
-          "<",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          9.5,
-          16,
-          12.5
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 12,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            50
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#334155",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.8
-      }
-    },
-    {
-      "id": "places-syria-local",
-      "type": "symbol",
-      "source": "places_syria",
-      "source-layer": "places_syria",
-      "minzoom": 15,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          "<",
-          "popularity_score",
-          45
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          9,
-          18,
-          12
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 10,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            25
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#475569",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.5
-      }
-    },
-    {
-      "id": "places-iraq-major",
-      "type": "symbol",
-      "source": "places_iraq",
-      "source-layer": "places_iraq",
-      "minzoom": 10,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          10,
-          16,
-          14
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 14,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            70
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#1E293B",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 2.2
-      }
-    },
-    {
-      "id": "places-iraq-medium",
-      "type": "symbol",
-      "source": "places_iraq",
-      "source-layer": "places_iraq",
-      "minzoom": 13,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          ">=",
-          "popularity_score",
-          45
-        ],
-        [
-          "<",
-          "popularity_score",
-          70
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Bold"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          9.5,
-          16,
-          12.5
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 12,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            50
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#334155",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.8
-      }
-    },
-    {
-      "id": "places-iraq-local",
-      "type": "symbol",
-      "source": "places_iraq",
-      "source-layer": "places_iraq",
-      "minzoom": 15,
-      "filter": [
-        "all",
-        [
-          "!in",
-          "category",
-          "street"
-        ],
-        [
-          "<",
-          "popularity_score",
-          45
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name_ar"
-          ],
-          [
-            "get",
-            "name"
-          ],
-          ""
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          9,
-          18,
-          12
-        ],
-        "text-offset": [
-          0,
-          1.2
-        ],
-        "text-anchor": "top",
-        "text-padding": 10,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-sort-key": [
-          "-",
-          100,
-          [
-            "coalesce",
-            [
-              "get",
-              "popularity_score"
-            ],
-            25
-          ]
-        ]
-      },
-      "paint": {
-        "text-color": "#475569",
-        "text-halo-color": "rgba(255, 255, 255, 0.95)",
-        "text-halo-width": 1.5
       }
     },
     {
@@ -3991,6 +2308,367 @@
       }
     },
     {
+      "id": "places-golden-tier1",
+      "type": "symbol",
+      "source": "places_golden",
+      "source-layer": "places_golden",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "kind"
+          ],
+          "street"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "category_key"
+          ],
+          [
+            "literal",
+            [
+              "hospital",
+              "clinic",
+              "pharmacy",
+              "police",
+              "transport",
+              "worship",
+              "school",
+              "university",
+              "fuel"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "category_key"
+          ],
+          "hospital",
+          "hospital",
+          "clinic",
+          "hospital",
+          "pharmacy",
+          "pharmacy",
+          "police",
+          "police",
+          "transport",
+          "train",
+          "worship",
+          "tourist",
+          "school",
+          "tourist",
+          "university",
+          "tourist",
+          "fuel",
+          "shop",
+          ""
+        ],
+        "icon-size": 0.9,
+        "icon-optional": true,
+        "text-optional": false,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_ar"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          9.5,
+          15,
+          11,
+          17,
+          13
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.9
+        ],
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "popularity_score"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#2D3748",
+        "text-halo-color": "rgba(255, 255, 255, 0.9)",
+        "text-halo-width": 2
+      }
+    },
+    {
+      "id": "places-golden-tier2",
+      "type": "symbol",
+      "source": "places_golden",
+      "source-layer": "places_golden",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "kind"
+          ],
+          "street"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "category_key"
+          ],
+          [
+            "literal",
+            [
+              "restaurant",
+              "cafe",
+              "bakery",
+              "supermarket",
+              "mall",
+              "shop",
+              "bank",
+              "exchange",
+              "hotel",
+              "tourism",
+              "kindergarten",
+              "car_service"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "category_key"
+          ],
+          "restaurant",
+          "restaurant",
+          "cafe",
+          "cafe",
+          "bakery",
+          "shop",
+          "supermarket",
+          "shop",
+          "mall",
+          "shop",
+          "shop",
+          "shop",
+          "bank",
+          "shop",
+          "exchange",
+          "shop",
+          "hotel",
+          "tourist",
+          "tourism",
+          "tourist",
+          "kindergarten",
+          "tourist",
+          "car_service",
+          "shop",
+          ""
+        ],
+        "icon-size": 0.9,
+        "icon-optional": true,
+        "text-optional": false,
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_ar"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          9.5,
+          15,
+          11,
+          17,
+          13
+        ],
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.9
+        ],
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "popularity_score"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#2D3748",
+        "text-halo-color": "rgba(255, 255, 255, 0.9)",
+        "text-halo-width": 2
+      }
+    },
+    {
+      "id": "places-golden-labels",
+      "type": "symbol",
+      "source": "places_golden",
+      "source-layer": "places_golden",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "kind"
+          ],
+          "street"
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "category_key"
+            ],
+            [
+              "literal",
+              [
+                "hospital",
+                "clinic",
+                "pharmacy",
+                "police",
+                "transport",
+                "worship",
+                "school",
+                "university",
+                "fuel",
+                "restaurant",
+                "cafe",
+                "bakery",
+                "supermarket",
+                "mall",
+                "shop",
+                "bank",
+                "exchange",
+                "hotel",
+                "tourism",
+                "kindergarten",
+                "car_service"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name_ar"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          9.5,
+          15,
+          11,
+          17,
+          13
+        ],
+        "text-offset": [
+          0,
+          1.5
+        ],
+        "text-anchor": "top",
+        "text-padding": 8,
+        "text-allow-overlap": false,
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "popularity_score"
+            ],
+            0
+          ]
+        ],
+        "text-max-width": 7
+      },
+      "paint": {
+        "text-color": "#2D3748",
+        "text-halo-color": "rgba(255, 255, 255, 0.9)",
+        "text-halo-width": 2
+      }
+    },
+    {
       "id": "overture-building-names",
       "type": "symbol",
       "source": "overture_buildings",
@@ -4075,432 +2753,6 @@
         "text-color": "#4A5568",
         "text-halo-color": "rgba(255, 255, 255, 0.95)",
         "text-halo-width": 2.2
-      }
-    },
-    {
-      "id": "regional-place-labels",
-      "type": "symbol",
-      "source": "regional_place_names",
-      "source-layer": "regional_place_names",
-      "minzoom": 13,
-      "layout": {
-        "text-field": [
-          "get",
-          "name"
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          10,
-          16,
-          13
-        ],
-        "text-max-width": 10,
-        "text-allow-overlap": false
-      },
-      "paint": {
-        "text-color": "#354152",
-        "text-halo-color": "#ffffff",
-        "text-halo-width": 1.5
-      },
-      "filter": [
-        "!in",
-        "country_code",
-        "EG",
-        "JO",
-        "SY",
-        "IQ"
-      ]
-    },
-    {
-      "id": "osm-power-tower-points",
-      "type": "circle",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 14,
-      "filter": [
-        "in",
-        "power",
-        "tower",
-        "portal",
-        "substation",
-        "transformer",
-        "generator",
-        "terminal"
-      ],
-      "paint": {
-        "circle-radius": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          1.6,
-          16,
-          3,
-          18,
-          4
-        ],
-        "circle-color": [
-          "match",
-          [
-            "get",
-            "power"
-          ],
-          "tower",
-          "#685d4f",
-          "portal",
-          "#685d4f",
-          "generator",
-          "#bd7a28",
-          "#765889"
-        ],
-        "circle-stroke-color": "#fffdf8",
-        "circle-stroke-width": 0.8,
-        "circle-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          13,
-          0.55,
-          16,
-          0.88
-        ]
-      }
-    },
-    {
-      "id": "osm-power-poles",
-      "type": "circle",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "any",
-        [
-          "in",
-          "power",
-          "pole",
-          "connection",
-          "transformer"
-        ],
-        [
-          "==",
-          "man_made",
-          "utility_pole"
-        ]
-      ],
-      "paint": {
-        "circle-radius": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          16,
-          1.3,
-          18,
-          2.2
-        ],
-        "circle-color": "#77716b",
-        "circle-stroke-color": "#fffdf8",
-        "circle-stroke-width": 0.55,
-        "circle-opacity": 0.82
-      }
-    },
-    {
-      "id": "osm-vertical-infrastructure",
-      "type": "circle",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 14,
-      "filter": [
-        "in",
-        "man_made",
-        "tower",
-        "mast",
-        "communications_tower",
-        "water_tower",
-        "chimney",
-        "wind_turbine",
-        "windmill",
-        "lighthouse",
-        "silo"
-      ],
-      "paint": {
-        "circle-radius": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          14,
-          1.8,
-          17,
-          3.4
-        ],
-        "circle-color": [
-          "match",
-          [
-            "get",
-            "man_made"
-          ],
-          "water_tower",
-          "#3686a0",
-          "wind_turbine",
-          "#4d9478",
-          "lighthouse",
-          "#c2763e",
-          "chimney",
-          "#8c6552",
-          "#536f86"
-        ],
-        "circle-stroke-color": "#fffdf8",
-        "circle-stroke-width": 0.8,
-        "circle-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          14,
-          0.5,
-          17,
-          0.88
-        ]
-      }
-    },
-    {
-      "id": "osm-infrastructure-labels",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "all",
-        [
-          "has",
-          "name"
-        ],
-        [
-          "any",
-          [
-            "has",
-            "power"
-          ],
-          [
-            "has",
-            "man_made"
-          ]
-        ]
-      ],
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:ar"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Noto Sans Regular",
-          "Open Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          16,
-          9,
-          18,
-          11
-        ],
-        "text-offset": [
-          0,
-          1.1
-        ],
-        "text-anchor": "top",
-        "text-optional": true
-      },
-      "paint": {
-        "text-color": "#39434d",
-        "text-halo-color": "#fffdf8",
-        "text-halo-width": 1.2
-      }
-    },
-    {
-      "id": "osm-power-tower-icons",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 14,
-      "filter": [
-        "in",
-        "power",
-        "tower",
-        "portal",
-        "substation",
-        "transformer",
-        "generator",
-        "terminal"
-      ],
-      "layout": {
-        "icon-image": [
-          "match",
-          [
-            "get",
-            "power"
-          ],
-          "substation",
-          "utility-substation",
-          "transformer",
-          "utility-substation",
-          "generator",
-          "utility-generator",
-          "terminal",
-          "utility-substation",
-          "power-tower"
-        ],
-        "icon-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          14,
-          0.65,
-          17,
-          0.95
-        ],
-        "icon-allow-overlap": false,
-        "icon-ignore-placement": false
-      }
-    },
-    {
-      "id": "osm-power-pole-icons",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 16,
-      "filter": [
-        "any",
-        [
-          "in",
-          "power",
-          "pole",
-          "connection"
-        ],
-        [
-          "==",
-          "man_made",
-          "utility_pole"
-        ]
-      ],
-      "layout": {
-        "icon-image": "power-pole",
-        "icon-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          16,
-          0.55,
-          18,
-          0.75
-        ],
-        "icon-allow-overlap": false,
-        "icon-ignore-placement": false
-      }
-    },
-    {
-      "id": "osm-vertical-infrastructure-icons",
-      "type": "symbol",
-      "source": "local-osm-points",
-      "source-layer": "planet_osm_point",
-      "minzoom": 15,
-      "filter": [
-        "in",
-        "man_made",
-        "tower",
-        "mast",
-        "communications_tower",
-        "water_tower",
-        "chimney",
-        "wind_turbine",
-        "windmill",
-        "lighthouse",
-        "silo"
-      ],
-      "layout": {
-        "icon-image": [
-          "match",
-          [
-            "get",
-            "man_made"
-          ],
-          "water_tower",
-          "vertical-water-tower",
-          "wind_turbine",
-          "vertical-wind-turbine",
-          "windmill",
-          "vertical-wind-turbine",
-          "chimney",
-          "vertical-chimney",
-          "mast",
-          "vertical-mast",
-          "communications_tower",
-          "vertical-mast",
-          "vertical-tower"
-        ],
-        "icon-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          0.6,
-          18,
-          0.9
-        ],
-        "icon-allow-overlap": false,
-        "icon-ignore-placement": false
       }
     }
   ]

@@ -5,10 +5,11 @@ import 'dart:typed_data';
 import 'dart:ui';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
-import 'package:maplibre_gl/maplibre_gl.dart' as mgl;
+import 'package:siro_gl/siro_gl.dart' as mgl;
 import 'models/geometry.dart';
 import 'models/bitmap.dart';
 import 'models/types.dart';
+import 'utils/polyline_utils.dart';
 
 /// Controls a live [SiroMap] widget.
 ///
@@ -16,12 +17,12 @@ import 'models/types.dart';
 /// This API mirrors [GoogleMapController] from `google_maps_flutter`.
 class SiroMapController {
   SiroMapController._({
-    required mgl.MapLibreMapController raw,
+    required mgl.SiroMapController raw,
     required String apiKey,
   })  : _raw = raw,
         _apiKey = apiKey;
 
-  final mgl.MapLibreMapController _raw;
+  final mgl.SiroMapController _raw;
   final String _apiKey;
 
   // ── Internal object registries ─────────────────────────────
@@ -57,7 +58,7 @@ class SiroMapController {
   // ── Factory / init ─────────────────────────────────────────
 
   static Future<SiroMapController> create({
-    required mgl.MapLibreMapController raw,
+    required mgl.SiroMapController raw,
     required String apiKey,
   }) async {
     final ctrl = SiroMapController._(raw: raw, apiKey: apiKey);
@@ -188,7 +189,7 @@ class SiroMapController {
       : null;
 
   /// Direct access to underlying MapLibreMapController.
-  mgl.MapLibreMapController get raw => _raw;
+  mgl.SiroMapController get raw => _raw;
 
   /// Sets camera tilt (0.0 to 60.0 degrees) smoothly.
   Future<void> setTilt(double tilt, {Duration duration = const Duration(milliseconds: 300)}) async {
@@ -284,6 +285,14 @@ class SiroMapController {
       );
       await _raw.setLayerProperties('building-3d', buildingProps);
       await _raw.setLayerProperties('building-3d-osm', buildingProps);
+    } catch (_) {}
+
+    try {
+      final flatProps = mgl.FillLayerProperties(
+        fillColor: buildingColorHex,
+      );
+      await _raw.setLayerProperties('building-fill-flat', flatProps);
+      await _raw.setLayerProperties('overture-building-footprint', flatProps);
     } catch (_) {}
   }
 
@@ -414,12 +423,62 @@ class SiroMapController {
 
   // ── Polylines ──────────────────────────────────────────────
 
+  /// When true, polyline widths grow with zoom like the style's roads instead
+  /// of staying fixed in screen pixels. [Polyline.width] stays the width up to
+  /// z16; from z17 a width-7 line is ~50% of a tertiary road (Limestone
+  /// `road-casing-tertiary`: 15.8 / 28.7 / 54.6 / 107 / 416 px at z17/18/19/20/22).
+  /// Other widths scale in proportion. Off by default (SDK contract = pixels).
+  bool scalePolylinesWithZoom = false;
+
+  /// Id of the MapLibre line manager that already has the zoom-scaled width;
+  /// the manager is recreated on style reload, so it is re-applied then.
+  String? _scaledLineManagerId;
+
+  /// Multiplier on the line's own width per zoom (exponential 1.5, like the roads).
+  static const List<Object> _zoomScaledLineWidth = [
+    'interpolate', ['exponential', 1.5], ['zoom'],
+    16, ['*', ['get', 'lineWidth'], 1.0],
+    17, ['*', ['get', 'lineWidth'], 1.13],
+    18, ['*', ['get', 'lineWidth'], 2.05],
+    19, ['*', ['get', 'lineWidth'], 3.9],
+    20, ['*', ['get', 'lineWidth'], 7.64],
+    22, ['*', ['get', 'lineWidth'], 29.7],
+  ];
+
+  Future<void> _applyZoomScaledLineWidth() async {
+    final manager = _raw.lineManager;
+    if (!scalePolylinesWithZoom || manager == null) return;
+    if (_scaledLineManagerId == manager.id) return;
+    // setLayerProperties does not skip nulls, so every data-driven property
+    // of maplibre_gl's LineManager is restated here (layer 1 = patterned lines).
+    const base = mgl.LineLayerProperties(
+      lineJoin: ['get', 'lineJoin'],
+      lineOpacity: ['get', 'lineOpacity'],
+      lineColor: ['get', 'lineColor'],
+      lineWidth: _zoomScaledLineWidth,
+      lineGapWidth: ['get', 'lineGapWidth'],
+      lineOffset: ['get', 'lineOffset'],
+      lineBlur: ['get', 'lineBlur'],
+    );
+    final ids = manager.layerIds;
+    try {
+      for (var i = 0; i < ids.length; i++) {
+        await _raw.setLayerProperties(
+          ids[i],
+          i == 0 ? base : base.copyWith(const mgl.LineLayerProperties(linePattern: ['get', 'linePattern'])),
+        );
+      }
+      _scaledLineManagerId = manager.id;
+    } catch (_) {}
+  }
+
   Future<mgl.Line?> addPolyline(Polyline polyline) async {
     if (!_isStyleLoaded) return null;
     try {
       final line = await _raw.addLine(polyline.toLineOptions());
       _lines[polyline.polylineId] = line;
       _lineToPolyline[line.id] = polyline;
+      await _applyZoomScaledLineWidth();
       return line;
     } catch (_) {
       return null;
@@ -614,14 +673,56 @@ class SiroMapController {
 
   // ── Siro API integrations ───────────────────────────────
 
-  /// Searches for places using the Siro Geocoding API.
-  Future<List<dynamic>> searchPlaces(String query) async {
-    final uri = Uri.https('map-saas.intaleqapp.com', '/api/geocoding/search', {
+  /// Searches for places using the Siro Geocoding API with Google-compatible parameters.
+  ///
+  /// [country] limits search to a specific country (e.g. 'SA', 'JO', 'EG', 'SY').
+  /// [proximity] biases results around given [LatLng].
+  /// [radius] search radius in meters around proximity point.
+  /// [language] preferred response language ('ar' or 'en').
+  /// [limit] result count (1 to 10, strictly capped at 10 to resist scraping).
+  Future<List<dynamic>> searchPlaces(
+    String query, {
+    String? country,
+    mgl.LatLng? proximity,
+    int? radius,
+    String? language,
+    int limit = 10,
+  }) async {
+    final clampedLimit = limit.clamp(1, 10);
+    final params = <String, String>{
       'q': query,
-      'api_key': _apiKey,
+      'input': query,
+      'limit': clampedLimit.toString(),
+    };
+    if (country != null && country.isNotEmpty) {
+      params['country'] = country;
+      params['components'] = 'country:${country.toLowerCase()}';
+    }
+    if (proximity != null) {
+      params['lat'] = proximity.latitude.toString();
+      params['lng'] = proximity.longitude.toString();
+      params['location'] = '${proximity.latitude},${proximity.longitude}';
+    }
+    if (radius != null && radius > 0) {
+      params['radius'] = radius.toString();
+    }
+    if (language != null && language.isNotEmpty) {
+      params['language'] = language;
+    }
+
+    final uri = Uri.https('map-saas.intaleqapp.com', '/api/geocoding/search', params);
+    final res = await http.get(uri, headers: {
+      'x-api-key': _apiKey,
+      'Accept': 'application/json',
     });
-    final res = await http.get(uri);
-    if (res.statusCode == 200) return jsonDecode(res.body) as List<dynamic>;
+    if (res.statusCode == 200) {
+      final decoded = jsonDecode(res.body);
+      if (decoded is List) return decoded;
+      if (decoded is Map<String, dynamic> && decoded['results'] is List) {
+        return decoded['results'] as List<dynamic>;
+      }
+      return [decoded];
+    }
     throw Exception('Geocoding request failed: ${res.statusCode}');
   }
 
@@ -630,9 +731,9 @@ class SiroMapController {
     final uri = Uri.https('map-saas.intaleqapp.com', '/api/geocoding/reverse', {
       'lat': position.latitude.toString(),
       'lng': position.longitude.toString(),
-      'api_key': _apiKey,
     });
-    final res = await http.get(uri);
+    // المفتاح في الترويسة لا في الرابط (الروابط تُسجَّل في السجلات والوكلاء)
+    final res = await http.get(uri, headers: {'x-api-key': _apiKey, 'Accept': 'application/json'});
     if (res.statusCode == 200)
       return jsonDecode(res.body) as Map<String, dynamic>;
     throw Exception('Reverse geocoding failed: ${res.statusCode}');
@@ -640,13 +741,16 @@ class SiroMapController {
 
   /// Fetches a route between [origin] and [destination].
   ///
-  /// [profile] is one of: `driving`, `cycling`, `walking`.
+  /// [profile] is one of: `car`, `foot`, `bike` (`driving`, `walking` and
+  /// `cycling` are accepted as aliases).
   /// [steps] when true, returns turn-by-turn navigation steps.
-  /// Returns the raw Siro Routing API response.
+  /// Returns the raw Siro Routing API response: `distance` (m), `duration` (s),
+  /// `points` (encoded polyline, precision 1e5; decode with [PolylineUtils.decode]),
+  /// `instructions`, `alternatives`, `elevationSummary`, `ecoMetrics`.
   Future<Map<String, dynamic>> getDirections(
     mgl.LatLng origin,
     mgl.LatLng destination, {
-    String profile = 'driving',
+    String profile = 'car',
     bool steps = true,
   }) async {
     final uri = Uri.https('map-saas.intaleqapp.com', '/api/maps/route', {
@@ -656,9 +760,8 @@ class SiroMapController {
       'toLng': destination.longitude.toString(),
       'profile': profile,
       'steps': steps.toString(),
-      'api_key': _apiKey,
     });
-    final res = await http.get(uri);
+    final res = await http.get(uri, headers: {'x-api-key': _apiKey, 'Accept': 'application/json'});
     if (res.statusCode == 200)
       return jsonDecode(res.body) as Map<String, dynamic>;
     throw Exception('Routing request failed: ${res.statusCode}');
@@ -670,17 +773,17 @@ class SiroMapController {
   Future<PolylineId?> drawRoute({
     required mgl.LatLng origin,
     required mgl.LatLng destination,
-    String profile = 'driving',
+    String profile = 'car',
     Color color = const Color(0xFF2196F3),
     double width = 5.0,
   }) async {
     try {
       final data = await getDirections(origin, destination, profile: profile);
-      if (data['status'] == 'success' && data['data'] != null) {
-        final List<dynamic> points = data['data']['points'];
-        final List<mgl.LatLng> path = points
-            .map((p) => mgl.LatLng(p['lat'] as double, p['lng'] as double))
-            .toList();
+      // الرد مسطّح: points خط مرمّز (قبل 2026-12-04 كان يُقرأ data.points فلا يُرسم أي مسار)
+      final encoded = data['points'];
+      if (encoded is String && encoded.isNotEmpty) {
+        final List<mgl.LatLng> path = PolylineUtils.decode(encoded);
+        if (path.length < 2) return null;
 
         final polylineId =
             PolylineId('route_${DateTime.now().millisecondsSinceEpoch}');

@@ -1,7 +1,7 @@
 // وظيفة الملف: تنفيذ أو إعداد offline service ضمن هذا الجزء من المشروع.
 import 'dart:async';
 import 'dart:io';
-import 'package:maplibre_gl/maplibre_gl.dart';
+import 'package:siro_gl/siro_gl.dart';
 import 'dart:math' as math;
 
 /// Service for managing offline map regions in Siro Maps.

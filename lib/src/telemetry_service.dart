@@ -28,6 +28,17 @@ class TelemetryPoint {
     required this.timestamp,
   });
 
+  TelemetryPoint withDriverId(String id) => TelemetryPoint(
+        driverId: id,
+        latitude: latitude,
+        longitude: longitude,
+        speed: speed,
+        heading: heading,
+        elevation: elevation,
+        distance: distance,
+        timestamp: timestamp,
+      );
+
   Map<String, dynamic> toJson() => {
         'driver_id': driverId,
         'latitude': latitude,
@@ -149,9 +160,13 @@ class SiroTelemetryService {
   }) {
     _apiKey = apiKey;
     _baseUrl = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl;
-    _installId = (installId != null && installId.isNotEmpty)
-        ? installId
-        : (_installId.isNotEmpty ? _installId : generateInstallId());
+    if (installId != null && installId.isNotEmpty) {
+      _installId = installId;
+    } else if (_installId.isEmpty) {
+      // SiroMap تستدعي initialize بلا معرّف. كان يُولَّد معرّف عشوائي لا يُحفظ، فيظهر السائق نفسه للشريك
+      // سائقاً جديداً بعد كل فتح للتطبيق. الآن يُقرأ المعرّف المحفوظ، والنقاط قبل وصوله تُنسب إليه.
+      _installIdLoad ??= _resolvePersistedInstallId();
+    }
     setEnabled(consentGranted);
 
     _periodicFlushTimer?.cancel();
@@ -166,6 +181,37 @@ class SiroTelemetryService {
       const Duration(seconds: heartbeatIntervalSeconds),
       (_) => recordHeartbeat(),
     );
+  }
+
+  Future<void>? _installIdLoad;
+
+  /// معرّف التثبيت الحالي (فارغ حتى يُقرأ المحفوظ بعد [initialize] بلا معرّف).
+  String get installId => _installId;
+
+  Future<void> _resolvePersistedInstallId() async {
+    String id;
+    try {
+      id = await loadOrCreateInstallId();
+    } catch (_) {
+      id = generateInstallId(); // التخزين غير متاح: معرّف لهذه الجلسة فقط
+    }
+    if (_installId.isEmpty) _installId = id;
+    _assignPendingDriverIds();
+    _installIdLoad = null;
+  }
+
+  /// النقاط المسجّلة قبل معرفة معرّف التثبيت تُنسب إليه.
+  void _assignPendingDriverIds() {
+    if (_installId.isEmpty) return;
+    for (var i = 0; i < _buffer.length; i++) {
+      if (_buffer[i].driverId.isEmpty) _buffer[i] = _buffer[i].withDriverId(_installId);
+    }
+    if (_lastRecordedPoint?.driverId.isEmpty ?? false) {
+      _lastRecordedPoint = _lastRecordedPoint!.withDriverId(_installId);
+    }
+    if (_lastObservedPoint?.driverId.isEmpty ?? false) {
+      _lastObservedPoint = _lastObservedPoint!.withDriverId(_installId);
+    }
   }
 
   /// إيقاف المؤقتات وتفريغ ما تبقى من نقاط إلى الخادم
@@ -191,9 +237,11 @@ class SiroTelemetryService {
     if (!_enabled) return false;
 
     final currentTime = now ?? DateTime.now();
+    // فارغ مؤقتاً إذا لم يصل المعرّف المحفوظ بعد؛ يُملأ قبل الرفع. كان الاحتياط 'siro_driver'
+    // يجمع كل السائقين تحت معرّف واحد.
     final activeDriverId = (customDriverId != null && customDriverId.isNotEmpty)
         ? customDriverId
-        : (_installId.isNotEmpty ? _installId : 'siro_driver');
+        : _installId;
 
     final observed = TelemetryPoint(
       driverId: activeDriverId,
@@ -302,6 +350,9 @@ class SiroTelemetryService {
     if (_buffer.isEmpty || _isFlushing) return true;
 
     _isFlushing = true;
+    final pendingId = _installIdLoad;
+    if (pendingId != null) await pendingId;
+    _assignPendingDriverIds();
     final pointsToSend = List<TelemetryPoint>.from(_buffer);
     final payload = {
       'points': pointsToSend.map((p) => p.toJson()).toList(),
@@ -400,5 +451,7 @@ class SiroTelemetryService {
     _heartbeatTimer = null;
     _isFlushing = false;
     _isStationary = false;
+    _installId = '';
+    _installIdLoad = null;
   }
 }

@@ -1,6 +1,6 @@
 // وظيفة الملف: تنفيذ أو إعداد types ضمن هذا الجزء من المشروع.
 import 'dart:ui';
-import 'package:maplibre_gl/maplibre_gl.dart' as mgl;
+import 'package:siro_gl/siro_gl.dart' as mgl;
 import '../siro_map_controller.dart';
 
 // ─────────────────────────────────────────────────────────────
