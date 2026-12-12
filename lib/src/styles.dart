@@ -21,6 +21,12 @@ class SiroStyles {
   static String satellite(String apiKey) =>
       'https://map-saas.intaleqapp.com/api/maps/style.json?theme=satellite&api_key=$apiKey';
 
+  /// Early-morning version of the light map (soft pink light).
+  static String dawn(String apiKey) => 'https://map-saas.intaleqapp.com/style-dawn.json?api_key=$apiKey';
+
+  /// Sunset version of the light map (warm evening light).
+  static String dusk(String apiKey) => 'https://map-saas.intaleqapp.com/style-dusk.json?api_key=$apiKey';
+
   /// Path to the local light style asset.
   static const String localLight = 'assets/style.json';
 

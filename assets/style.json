@@ -5,14 +5,24 @@
     "brand": "Intaleq",
     "version": "3.1.0",
     "description": "Siro Limestone: warm land, white residential streets, royal-gold arterial hierarchy, golden POI badges",
-    "palette": "gold"
+    "palette": "gold",
+    "landcover": "2026-12-11",
+    "siro:copyright": "© 2026 Intaleq. Siro Maps \"Limestone\" style: original design, all rights reserved. Not licensed for copying, adaptation or use outside Intaleq products.",
+    "siro:data": "Map data © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Intaleq.",
+    "siro:wm": "wm1-2026-12-11:sdk-style",
+    "buildings3d": "2026-12-12",
+    "building_parts": "2026-12-12",
+    "landmarks_3d": "2026-12-12",
+    "objects_3d": "2026-12-12",
+    "siro:bind": "bind1-2026-12-12",
+    "siro:limestone": true
   },
   "center": [
     36.276008,
     33.513685
   ],
   "zoom": 15,
-  "glyphs": "https://cdn.protomaps.com/fonts/pbf/{fontstack}/{range}.pbf",
+  "glyphs": "https://map.intaleqapp.com/fonts/{fontstack}/{range}.pbf",
   "sources": {
     "local-osm-polygons": {
       "type": "vector",
@@ -53,7 +63,7 @@
     "approved_roads": {
       "type": "vector",
       "tiles": [
-        "https://tiles.intaleqapp.com/approved_roads/{z}/{x}/{y}?v=20261029b"
+        "https://tiles.intaleqapp.com/approved_roads/{z}/{x}/{y}?v=20261129c"
       ],
       "minzoom": 8,
       "maxzoom": 18
@@ -61,11 +71,11 @@
     "terrain-dem": {
       "type": "raster-dem",
       "tiles": [
-        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+        "https://map-saas.intaleqapp.com/api/tactical/dem/{z}/{x}/{y}.png"
       ],
       "encoding": "terrarium",
       "tileSize": 256,
-      "maxzoom": 15
+      "maxzoom": 11
     },
     "opentopo-contours": {
       "type": "raster",
@@ -78,10 +88,98 @@
     "places_golden": {
       "type": "vector",
       "tiles": [
-        "https://tiles.intaleqapp.com/places_golden/{z}/{x}/{y}?v=20261029b"
+        "https://tiles.intaleqapp.com/places_golden/{z}/{x}/{y}?v=20261207a"
       ],
       "minzoom": 11,
       "maxzoom": 18
+    },
+    "coastal-water-simplified": {
+      "type": "vector",
+      "tiles": [
+        "https://tiles.intaleqapp.com/coastal_water_simplified/{z}/{x}/{y}?v=20261029b"
+      ],
+      "maxzoom": 18,
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "coastal-water-full": {
+      "type": "vector",
+      "tiles": [
+        "https://tiles.intaleqapp.com/coastal_water_full/{z}/{x}/{y}?v=20261029b"
+      ],
+      "maxzoom": 18,
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "road_crossings": {
+      "type": "vector",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "tiles": [
+        "https://tiles.intaleqapp.com/road_crossings/{z}/{x}/{y}?v=20261117a"
+      ]
+    },
+    "bridge_parts": {
+      "type": "vector",
+      "minzoom": 15,
+      "maxzoom": 15,
+      "tiles": [
+        "https://tiles.intaleqapp.com/bridge_parts/{z}/{x}/{y}?v=20261127b"
+      ]
+    },
+    "speed_bumps": {
+      "type": "vector",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "tiles": [
+        "https://tiles.intaleqapp.com/speed_bumps/{z}/{x}/{y}?v=20261117b"
+      ]
+    },
+    "tunnel_portals": {
+      "type": "vector",
+      "minzoom": 15,
+      "maxzoom": 15,
+      "tiles": [
+        "https://tiles.intaleqapp.com/tunnel_portals/{z}/{x}/{y}?v=20261118b"
+      ]
+    },
+    "mosque_parts": {
+      "type": "vector",
+      "minzoom": 15,
+      "maxzoom": 15,
+      "tiles": [
+        "https://tiles.intaleqapp.com/mosque_parts/{z}/{x}/{y}?v=20261118f"
+      ]
+    },
+    "roundabout_islands": {
+      "type": "vector",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "tiles": [
+        "https://tiles.intaleqapp.com/roundabout_islands/{z}/{x}/{y}?v=20261118a"
+      ]
+    },
+    "building_parts": {
+      "type": "vector",
+      "minzoom": 15,
+      "maxzoom": 15,
+      "tiles": [
+        "https://tiles.intaleqapp.com/building_parts/{z}/{x}/{y}?v=20261212a"
+      ]
+    },
+    "landmarks_3d": {
+      "type": "vector",
+      "minzoom": 15,
+      "maxzoom": 15,
+      "tiles": [
+        "https://tiles.intaleqapp.com/landmarks_3d/{z}/{x}/{y}?v=20261212a"
+      ]
+    },
+    "objects_3d": {
+      "type": "vector",
+      "minzoom": 15,
+      "maxzoom": 15,
+      "tiles": [
+        "https://tiles.intaleqapp.com/objects_3d/{z}/{x}/{y}?v=202612121115"
+      ]
     }
   },
   "layers": [
@@ -89,21 +187,27 @@
       "id": "background",
       "type": "background",
       "paint": {
-        "background-color": "#F5F3EE"
+        "background-color": "#F7F8FA"
       }
     },
     {
-      "id": "hillshading",
-      "type": "hillshade",
-      "source": "terrain-dem",
+      "id": "siro-ref-3b8d5dad",
+      "type": "background",
       "layout": {
-        "visibility": "visible"
+        "visibility": "none"
       },
       "paint": {
-        "hillshade-shadow-color": "#0f172a",
-        "hillshade-highlight-color": "#ffffff",
-        "hillshade-accent-color": "#334155",
-        "hillshade-exaggeration": 0.85
+        "background-color": "#A3232B"
+      }
+    },
+    {
+      "id": "siro-ref-e16762da",
+      "type": "background",
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "background-color": "#8707F5"
       }
     },
     {
@@ -130,7 +234,7 @@
         "residential"
       ],
       "paint": {
-        "fill-color": "#F1EEE7",
+        "fill-color": "#F1EFE7",
         "fill-opacity": 1
       }
     },
@@ -145,7 +249,7 @@
         "commercial"
       ],
       "paint": {
-        "fill-color": "#F3EEE5",
+        "fill-color": "#F4E5DB",
         "fill-opacity": 1
       }
     },
@@ -161,7 +265,7 @@
         "railway"
       ],
       "paint": {
-        "fill-color": "#ECE9E3",
+        "fill-color": "#E4E2EE",
         "fill-opacity": 1
       }
     },
@@ -176,7 +280,7 @@
         "retail"
       ],
       "paint": {
-        "fill-color": "#F7E9E3",
+        "fill-color": "#F6DECD",
         "fill-opacity": 1
       }
     },
@@ -235,25 +339,21 @@
       "source": "local-osm-polygons",
       "source-layer": "planet_osm_polygon",
       "filter": [
-        "any",
+        "in",
         [
-          "==",
-          "power",
-          "plant"
+          "get",
+          "power"
         ],
         [
-          "==",
-          "power",
-          "substation"
-        ],
-        [
-          "==",
-          "landuse",
-          "industrial"
+          "literal",
+          [
+            "plant",
+            "substation"
+          ]
         ]
       ],
       "paint": {
-        "fill-color": "#EAE6E1",
+        "fill-color": "#DAD8E6",
         "fill-opacity": 0.8
       }
     },
@@ -288,6 +388,446 @@
       }
     },
     {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-sand-tint",
+      "type": "fill",
+      "minzoom": 5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "sand"
+      ],
+      "paint": {
+        "fill-color": "#F5EDDA",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.55,
+          7,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-rock",
+      "type": "fill",
+      "minzoom": 9,
+      "filter": [
+        "in",
+        [
+          "get",
+          "natural"
+        ],
+        [
+          "literal",
+          [
+            "bare_rock",
+            "scree",
+            "rock",
+            "shingle"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#DFDEDA",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0,
+          10.5,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-quarry",
+      "type": "fill",
+      "minzoom": 10,
+      "filter": [
+        "==",
+        [
+          "get",
+          "landuse"
+        ],
+        "quarry"
+      ],
+      "paint": {
+        "fill-color": "#E0D7CA",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0,
+          11,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-greenhouse",
+      "type": "fill",
+      "minzoom": 11,
+      "filter": [
+        "==",
+        [
+          "get",
+          "landuse"
+        ],
+        "greenhouse_horticulture"
+      ],
+      "paint": {
+        "fill-color": "#E0ECEF",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0,
+          12,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-wetland",
+      "type": "fill",
+      "minzoom": 10,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "wetland"
+      ],
+      "paint": {
+        "fill-color": "#D4EADC",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0,
+          11,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-salt-aqua",
+      "type": "fill",
+      "minzoom": 11,
+      "filter": [
+        "in",
+        [
+          "get",
+          "landuse"
+        ],
+        [
+          "literal",
+          [
+            "salt_pond",
+            "aquaculture"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "landuse"
+          ],
+          "aquaculture",
+          "#C4E1EE",
+          "#E6EEF2"
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0,
+          12,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "heritage-area",
+      "type": "fill",
+      "minzoom": 10,
+      "filter": [
+        "in",
+        [
+          "get",
+          "historic"
+        ],
+        [
+          "literal",
+          [
+            "archaeological_site",
+            "ruins",
+            "castle",
+            "fort",
+            "city_gate"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#EEDDB9",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0,
+          11.5,
+          0.65
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "aeroway-aerodrome",
+      "type": "fill",
+      "minzoom": 9,
+      "filter": [
+        "==",
+        [
+          "get",
+          "aeroway"
+        ],
+        "aerodrome"
+      ],
+      "paint": {
+        "fill-color": "#E3E6ED",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0,
+          10,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-education",
+      "type": "fill",
+      "minzoom": 12,
+      "filter": [
+        "any",
+        [
+          "in",
+          [
+            "get",
+            "amenity"
+          ],
+          [
+            "literal",
+            [
+              "school",
+              "university",
+              "college",
+              "kindergarten"
+            ]
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "landuse"
+          ],
+          "education"
+        ]
+      ],
+      "paint": {
+        "fill-color": "#E2EDF7",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-hospital",
+      "type": "fill",
+      "minzoom": 12,
+      "filter": [
+        "==",
+        [
+          "get",
+          "amenity"
+        ],
+        "hospital"
+      ],
+      "paint": {
+        "fill-color": "#F6E2E7",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "aeroway-apron",
+      "type": "fill",
+      "minzoom": 12,
+      "filter": [
+        "in",
+        [
+          "get",
+          "aeroway"
+        ],
+        [
+          "literal",
+          [
+            "apron",
+            "runway",
+            "taxiway"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "aeroway"
+          ],
+          "apron",
+          "#D6D9E1",
+          "#C3C7D1"
+        ],
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "solar-panels",
+      "type": "fill",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "generator:source"
+        ],
+        "solar"
+      ],
+      "paint": {
+        "fill-color": "#B4BFD2",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0,
+          16,
+          1
+        ],
+        "fill-outline-color": "#9AA8C0"
+      }
+    },
+    {
       "id": "park-layer",
       "type": "fill",
       "source": "local-osm-polygons",
@@ -299,7 +839,6 @@
           "leisure",
           "park",
           "garden",
-          "nature_reserve",
           "pitch",
           "playground"
         ],
@@ -341,13 +880,850 @@
         "in",
         "leisure",
         "park",
-        "garden",
-        "nature_reserve"
+        "garden"
       ],
       "paint": {
         "line-color": "#A9D39A",
         "line-width": 0.8,
         "line-opacity": 0.6
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "protected-area-glow",
+      "type": "line",
+      "minzoom": 7,
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "boundary"
+          ],
+          "protected_area"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "boundary"
+          ],
+          "national_park"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "leisure"
+          ],
+          "nature_reserve"
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#8FC08A",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          2,
+          12,
+          6,
+          16,
+          10
+        ],
+        "line-blur": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          1.5,
+          12,
+          3
+        ],
+        "line-opacity": 0.18
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "protected-area-outline",
+      "type": "line",
+      "minzoom": 7,
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "boundary"
+          ],
+          "protected_area"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "boundary"
+          ],
+          "national_park"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "leisure"
+          ],
+          "nature_reserve"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#6FA86A",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.6,
+          12,
+          1.2,
+          16,
+          1.8
+        ],
+        "line-dasharray": [
+          4,
+          2
+        ],
+        "line-opacity": 0.75
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-orchard",
+      "minzoom": 14.5,
+      "filter": [
+        "in",
+        [
+          "get",
+          "landuse"
+        ],
+        [
+          "literal",
+          [
+            "orchard",
+            "vineyard",
+            "plant_nursery"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-pattern": "pattern-orchard",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          16,
+          0.9
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-farm",
+      "minzoom": 14.5,
+      "filter": [
+        "in",
+        [
+          "get",
+          "landuse"
+        ],
+        [
+          "literal",
+          [
+            "farmland",
+            "farmyard",
+            "allotments"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-pattern": "pattern-farm",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          16,
+          0.9
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-scrub",
+      "minzoom": 14.5,
+      "filter": [
+        "in",
+        [
+          "get",
+          "natural"
+        ],
+        [
+          "literal",
+          [
+            "scrub",
+            "heath",
+            "grassland"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-pattern": "pattern-scrub",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          16,
+          0.9
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-sand",
+      "minzoom": 13,
+      "filter": [
+        "in",
+        [
+          "get",
+          "natural"
+        ],
+        [
+          "literal",
+          [
+            "sand",
+            "beach"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-pattern": "pattern-sand",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          15,
+          0.9
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-cemetery",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "landuse"
+        ],
+        "cemetery"
+      ],
+      "paint": {
+        "fill-pattern": "pattern-grave",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0,
+          16.5,
+          0.9
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-canopy",
+      "minzoom": 15.5,
+      "filter": [
+        "any",
+        [
+          "in",
+          [
+            "get",
+            "leisure"
+          ],
+          [
+            "literal",
+            [
+              "park",
+              "garden"
+            ]
+          ]
+        ],
+        [
+          "in",
+          [
+            "get",
+            "landuse"
+          ],
+          [
+            "literal",
+            [
+              "forest",
+              "village_green",
+              "recreation_ground"
+            ]
+          ]
+        ],
+        [
+          "in",
+          [
+            "get",
+            "natural"
+          ],
+          [
+            "literal",
+            [
+              "wood"
+            ]
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-pattern": "pattern-canopy",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0,
+          17,
+          0.7
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-quarry",
+      "type": "fill",
+      "minzoom": 13.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "landuse"
+        ],
+        "quarry"
+      ],
+      "paint": {
+        "fill-pattern": "pattern-quarry",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13.5,
+          0,
+          15,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-rock",
+      "type": "fill",
+      "minzoom": 12.5,
+      "filter": [
+        "in",
+        [
+          "get",
+          "natural"
+        ],
+        [
+          "literal",
+          [
+            "bare_rock",
+            "scree",
+            "rock"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-pattern": "pattern-rock",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          0,
+          14,
+          0.85
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-greenhouse",
+      "type": "fill",
+      "minzoom": 14.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "landuse"
+        ],
+        "greenhouse_horticulture"
+      ],
+      "paint": {
+        "fill-pattern": "pattern-greenhouse",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          16,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "land-pattern-wetland",
+      "type": "fill",
+      "minzoom": 13,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "wetland"
+      ],
+      "paint": {
+        "fill-pattern": "pattern-wetland",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14.5,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-quarry-rim",
+      "type": "line",
+      "minzoom": 12,
+      "filter": [
+        "==",
+        [
+          "get",
+          "landuse"
+        ],
+        "quarry"
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#B5A996",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          16,
+          1.4
+        ],
+        "line-dasharray": [
+          2,
+          1.5
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "heritage-outline",
+      "type": "line",
+      "minzoom": 12,
+      "filter": [
+        "in",
+        [
+          "get",
+          "historic"
+        ],
+        [
+          "literal",
+          [
+            "archaeological_site",
+            "ruins",
+            "castle",
+            "fort",
+            "city_gate"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#C6A56A",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.8,
+          16,
+          1.6
+        ],
+        "line-dasharray": [
+          1,
+          1.5
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          0.9
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "parking-lot",
+      "minzoom": 15.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "amenity"
+        ],
+        "parking"
+      ],
+      "paint": {
+        "fill-color": "#ECEAEF",
+        "fill-outline-color": "#CECBD8",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0,
+          16.5,
+          1
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "swimming-pool",
+      "minzoom": 16.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "leisure"
+        ],
+        "swimming_pool"
+      ],
+      "paint": {
+        "fill-color": "#8FD1EE",
+        "fill-outline-color": "#FFFFFF",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0,
+          17.5,
+          1
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "sports-area",
+      "minzoom": 15.5,
+      "filter": [
+        "in",
+        [
+          "get",
+          "leisure"
+        ],
+        [
+          "literal",
+          [
+            "stadium",
+            "sports_centre",
+            "track"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#DCEBD3",
+        "fill-outline-color": "#B8D5A7",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0,
+          16.5,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pitch-lines",
+      "type": "line",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "minzoom": 16.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "leisure"
+        ],
+        "pitch"
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#FEFFFF",
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0,
+          17.5,
+          0.95
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0.8,
+          19,
+          2.2
+        ],
+        "line-offset": -1.5
+      }
+    },
+    {
+      "id": "coastal-ocean-simplified",
+      "type": "fill",
+      "source": "coastal-water-simplified",
+      "source-layer": "coastal_water_simplified",
+      "paint": {
+        "fill-color": "#A6D3EC",
+        "fill-opacity": 1
+      },
+      "maxzoom": 10
+    },
+    {
+      "id": "coastal-ocean-full",
+      "type": "fill",
+      "source": "coastal-water-full",
+      "source-layer": "coastal_water_full",
+      "paint": {
+        "fill-color": "#A6D3EC",
+        "fill-opacity": 1
+      },
+      "minzoom": 10
+    },
+    {
+      "id": "coastal-shore-glow",
+      "type": "line",
+      "source": "coastal-water-full",
+      "source-layer": "coastal_water_full",
+      "minzoom": 10,
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#D8EEFA",
+        "line-blur": 4,
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0,
+          12,
+          0.7
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          3,
+          14,
+          8,
+          18,
+          16
+        ]
       }
     },
     {
@@ -382,8 +1758,71 @@
         ]
       ],
       "paint": {
-        "fill-color": "#A6D3EC",
+        "fill-color": "#A7D3EC",
         "fill-opacity": 1
+      }
+    },
+    {
+      "id": "water-shore-glow",
+      "type": "line",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "minzoom": 11,
+      "filter": [
+        "any",
+        [
+          "in",
+          "natural",
+          "water",
+          "lake",
+          "bay"
+        ],
+        [
+          "==",
+          "waterway",
+          "riverbank"
+        ],
+        [
+          "in",
+          "landuse",
+          "basin",
+          "reservoir"
+        ]
+      ],
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#D8EFF9",
+        "line-blur": 3,
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0,
+          13,
+          0.75
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          2,
+          16,
+          7,
+          19,
+          14
+        ]
       }
     },
     {
@@ -413,7 +1852,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#7FBDE0",
+        "line-color": "#7FBEE0",
         "line-width": 0.6,
         "line-opacity": 0.6
       }
@@ -450,7 +1889,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#9CCBE6",
+        "line-color": "#9CCAE6",
         "line-width": [
           "interpolate",
           [
@@ -548,7 +1987,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#7FBDE0",
+        "line-color": "#7FBCE0",
         "line-width": [
           "interpolate",
           [
@@ -623,6 +2062,399 @@
       }
     },
     {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "reef",
+      "type": "fill",
+      "minzoom": 9,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "reef"
+      ],
+      "paint": {
+        "fill-color": "#8FD3D4",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0,
+          11,
+          0.55
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "dam-area",
+      "type": "fill",
+      "minzoom": 13,
+      "filter": [
+        "==",
+        [
+          "get",
+          "waterway"
+        ],
+        "dam"
+      ],
+      "paint": {
+        "fill-color": "#B9B3A8",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "pier-area",
+      "type": "fill",
+      "minzoom": 13,
+      "filter": [
+        "in",
+        [
+          "get",
+          "man_made"
+        ],
+        [
+          "literal",
+          [
+            "pier",
+            "breakwater",
+            "groyne"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#EEEAE3",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
+        ],
+        "fill-outline-color": "#CFC7BA"
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "pier-casing",
+      "type": "line",
+      "minzoom": 13,
+      "filter": [
+        "in",
+        [
+          "get",
+          "man_made"
+        ],
+        [
+          "literal",
+          [
+            "pier",
+            "breakwater",
+            "groyne"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#CFC7BA",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          2,
+          16,
+          6,
+          18,
+          14
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "pier-line",
+      "type": "line",
+      "minzoom": 13,
+      "filter": [
+        "in",
+        [
+          "get",
+          "man_made"
+        ],
+        [
+          "literal",
+          [
+            "pier",
+            "breakwater",
+            "groyne"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#EEEAE3",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          1,
+          16,
+          4.5,
+          18,
+          12
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "dam-line",
+      "type": "line",
+      "minzoom": 12,
+      "filter": [
+        "in",
+        [
+          "get",
+          "waterway"
+        ],
+        [
+          "literal",
+          [
+            "dam",
+            "weir"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#B9B3A8",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          1,
+          16,
+          4,
+          18,
+          8
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "cliff-line",
+      "type": "line",
+      "minzoom": 12.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "cliff"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#9A8C78",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          0.8,
+          16,
+          1.6,
+          18,
+          2.2
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          0,
+          13.5,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "cliff-teeth",
+      "type": "line",
+      "minzoom": 12.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "cliff"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#9A8C78",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          2,
+          16,
+          4,
+          18,
+          6
+        ],
+        "line-dasharray": [
+          0.4,
+          0.9
+        ],
+        "line-offset": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          1.4,
+          16,
+          2.8,
+          18,
+          4.1
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.5,
+          0,
+          13.5,
+          1
+        ]
+      }
+    },
+    {
       "id": "railway-area",
       "type": "fill",
       "source": "local-osm-polygons",
@@ -635,6 +2467,226 @@
       "paint": {
         "fill-color": "#DDE2EA",
         "fill-opacity": 0.9
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "aeroway-taxiway",
+      "type": "line",
+      "minzoom": 12,
+      "filter": [
+        "==",
+        [
+          "get",
+          "aeroway"
+        ],
+        "taxiway"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#D0D3DB",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.6,
+          13,
+          2.81,
+          16,
+          22.47,
+          20,
+          359.53
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0,
+          13,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "aeroway-runway",
+      "type": "line",
+      "minzoom": 10,
+      "filter": [
+        "==",
+        [
+          "get",
+          "aeroway"
+        ],
+        "runway"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#C3C7D1",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.9,
+          13,
+          5.5,
+          16,
+          43.96,
+          20,
+          703.43
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0,
+          11,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "aeroway-runway-centerline",
+      "type": "line",
+      "minzoom": 14.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "aeroway"
+        ],
+        "runway"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#FFFFFF",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0.6,
+          18,
+          2.5
+        ],
+        "line-dasharray": [
+          5,
+          5
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15.5,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "city-wall",
+      "type": "line",
+      "minzoom": 13,
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "barrier"
+          ],
+          "city_wall"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "historic"
+          ],
+          "citywalls"
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#B99C6E",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          1.2,
+          16,
+          3,
+          18,
+          6
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
+        ]
       }
     },
     {
@@ -664,7 +2716,7 @@
       ],
       "minzoom": 8,
       "paint": {
-        "line-color": "#B0B8C5",
+        "line-color": "#B0B8C6",
         "line-width": [
           "interpolate",
           [
@@ -709,7 +2761,7 @@
       ],
       "minzoom": 8,
       "paint": {
-        "line-color": "#6B7A8E",
+        "line-color": "#6A7A8E",
         "line-width": [
           "interpolate",
           [
@@ -755,12 +2807,12 @@
           "subway",
           "#CC2233",
           "light_rail",
-          "#0066CC",
+          "#0166CC",
           "tram",
-          "#8833BB",
+          "#8834BB",
           "monorail",
-          "#008855",
-          "#BB3344"
+          "#008856",
+          "#BB3343"
         ],
         "line-width": [
           "interpolate",
@@ -818,12 +2870,12 @@
           "subway",
           "#FF3347",
           "light_rail",
-          "#2288FF",
+          "#2388FF",
           "tram",
-          "#AA44EE",
+          "#A944EE",
           "monorail",
-          "#00BB66",
-          "#FF4455"
+          "#01BB66",
+          "#FF4454"
         ],
         "line-width": [
           "interpolate",
@@ -931,7 +2983,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#B3A8C6",
+        "line-color": "#B2A8C6",
         "line-dasharray": [
           4,
           3
@@ -1058,8 +3110,8 @@
         "building"
       ],
       "paint": {
-        "fill-color": "#E7E2D9",
-        "fill-outline-color": "#D8D1C5",
+        "fill-color": "#DFE4E8",
+        "fill-outline-color": "#C5CBD4",
         "fill-opacity": [
           "interpolate",
           [
@@ -1082,8 +3134,70 @@
       "source": "overture_buildings",
       "source-layer": "overture_building",
       "paint": {
-        "fill-color": "#E7E2D9",
-        "fill-outline-color": "#D8D1C5",
+        "fill-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "class"
+            ],
+            ""
+          ],
+          [
+            "mosque",
+            "religious",
+            "church",
+            "cathedral",
+            "synagogue",
+            "temple",
+            "chapel"
+          ],
+          "#D1EBE2",
+          [
+            "hospital",
+            "clinic"
+          ],
+          "#F5D7DC",
+          [
+            "school",
+            "university",
+            "college",
+            "kindergarten"
+          ],
+          "#DBDFF5",
+          [
+            "government",
+            "civic",
+            "public",
+            "fire_station",
+            "police",
+            "courthouse"
+          ],
+          "#D6E4F5",
+          [
+            "hotel",
+            "dormitory"
+          ],
+          "#F2D8E6",
+          [
+            "industrial",
+            "warehouse",
+            "factory",
+            "service",
+            "garage",
+            "parking"
+          ],
+          "#D5D9DF",
+          [
+            "stadium",
+            "sports_centre",
+            "grandstand"
+          ],
+          "#D5ECD7",
+          "#DFE3E8"
+        ],
+        "fill-outline-color": "#C2C9D2",
         "fill-opacity": [
           "interpolate",
           [
@@ -1099,6 +3213,968 @@
         ]
       },
       "minzoom": 14
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "landuse-mall",
+      "type": "fill",
+      "minzoom": 13,
+      "filter": [
+        "any",
+        [
+          "in",
+          [
+            "get",
+            "shop"
+          ],
+          [
+            "literal",
+            [
+              "mall",
+              "department_store"
+            ]
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "amenity"
+          ],
+          "marketplace"
+        ]
+      ],
+      "paint": {
+        "fill-color": "#EECBB2",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          0.75
+        ]
+      }
+    },
+    {
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "id": "building-greenhouse",
+      "type": "fill",
+      "minzoom": 13,
+      "filter": [
+        "==",
+        [
+          "get",
+          "building"
+        ],
+        "greenhouse"
+      ],
+      "paint": {
+        "fill-color": "#E3F0F2",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14,
+          1
+        ],
+        "fill-outline-color": "#B7D2D6"
+      }
+    },
+    {
+      "id": "building-selected-2d",
+      "type": "fill",
+      "source": "overture_buildings",
+      "source-layer": "overture_building",
+      "minzoom": 14,
+      "filter": [
+        "==",
+        [
+          "get",
+          "id"
+        ],
+        "__none__"
+      ],
+      "paint": {
+        "fill-color": "#F2C14E",
+        "fill-opacity": 0.42
+      }
+    },
+    {
+      "id": "building-selected-2d-outline",
+      "type": "line",
+      "source": "overture_buildings",
+      "source-layer": "overture_building",
+      "minzoom": 14,
+      "filter": [
+        "==",
+        [
+          "get",
+          "id"
+        ],
+        "__none__"
+      ],
+      "paint": {
+        "line-color": "#D49B1A",
+        "line-width": [
+          "case",
+          [
+            "has",
+            "ogc_fid"
+          ],
+          2.2,
+          28
+        ],
+        "line-opacity": 0.95
+      }
+    },
+    {
+      "source": "roundabout_islands",
+      "source-layer": "roundabout_islands",
+      "id": "roundabout-island",
+      "type": "fill",
+      "minzoom": 15.5,
+      "paint": {
+        "fill-color": "#CEE6C4",
+        "fill-outline-color": "#A9D39A",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0,
+          16.5,
+          1
+        ]
+      }
+    },
+    {
+      "source": "roundabout_islands",
+      "source-layer": "roundabout_islands",
+      "id": "roundabout-island-canopy",
+      "type": "fill",
+      "minzoom": 16.5,
+      "filter": [
+        ">=",
+        [
+          "get",
+          "r_m"
+        ],
+        7
+      ],
+      "paint": {
+        "fill-pattern": "pattern-canopy",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0,
+          17.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "source": "roundabout_islands",
+      "source-layer": "roundabout_islands",
+      "id": "roundabout-island-rim",
+      "type": "line",
+      "minzoom": 16.5,
+      "paint": {
+        "line-color": "#FFFEFF",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0.8,
+          20,
+          3
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0,
+          17.5,
+          0.9
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "road-cut-left",
+      "type": "line",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "literal",
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link",
+              "primary",
+              "primary_link",
+              "secondary",
+              "secondary_link",
+              "tertiary",
+              "tertiary_link",
+              "residential",
+              "unclassified",
+              "living_street",
+              "service"
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "all",
+            [
+              "has",
+              "cutting"
+            ],
+            [
+              "!",
+              [
+                "in",
+                [
+                  "get",
+                  "cutting"
+                ],
+                [
+                  "literal",
+                  [
+                    "no",
+                    "false",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "all",
+            [
+              "has",
+              "embankment"
+            ],
+            [
+              "!",
+              [
+                "in",
+                [
+                  "get",
+                  "embankment"
+                ],
+                [
+                  "literal",
+                  [
+                    "no",
+                    "false",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "all",
+            [
+              "has",
+              "cutting"
+            ],
+            [
+              "!",
+              [
+                "in",
+                [
+                  "get",
+                  "cutting"
+                ],
+                [
+                  "literal",
+                  [
+                    "no",
+                    "false",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "#A89A84",
+          "#C4B8A2"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          3,
+          16,
+          4.5,
+          17,
+          6,
+          18,
+          8,
+          19,
+          11,
+          20,
+          15
+        ],
+        "line-dasharray": [
+          0.35,
+          0.65
+        ],
+        "line-offset": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            -5.8,
+            "mid",
+            -5.0,
+            -3.8
+          ],
+          16,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            -9.45,
+            "mid",
+            -8.2,
+            -6.95
+          ],
+          17,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            -14.4,
+            "mid",
+            -12.9,
+            -10.4
+          ],
+          18,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            -24.85,
+            "mid",
+            -21.85,
+            -16.85
+          ],
+          19,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            -45.3,
+            "mid",
+            -39.3,
+            -29.3
+          ],
+          20,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            -85.0,
+            "mid",
+            -73.0,
+            -53.5
+          ]
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          15,
+          1
+        ]
+      }
+    },
+    {
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "id": "road-cut-right",
+      "type": "line",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "literal",
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link",
+              "primary",
+              "primary_link",
+              "secondary",
+              "secondary_link",
+              "tertiary",
+              "tertiary_link",
+              "residential",
+              "unclassified",
+              "living_street",
+              "service"
+            ]
+          ]
+        ],
+        [
+          "any",
+          [
+            "all",
+            [
+              "has",
+              "cutting"
+            ],
+            [
+              "!",
+              [
+                "in",
+                [
+                  "get",
+                  "cutting"
+                ],
+                [
+                  "literal",
+                  [
+                    "no",
+                    "false",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "all",
+            [
+              "has",
+              "embankment"
+            ],
+            [
+              "!",
+              [
+                "in",
+                [
+                  "get",
+                  "embankment"
+                ],
+                [
+                  "literal",
+                  [
+                    "no",
+                    "false",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "all",
+            [
+              "has",
+              "cutting"
+            ],
+            [
+              "!",
+              [
+                "in",
+                [
+                  "get",
+                  "cutting"
+                ],
+                [
+                  "literal",
+                  [
+                    "no",
+                    "false",
+                    "0"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "#A89A84",
+          "#C4B8A2"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          3,
+          16,
+          4.5,
+          17,
+          6,
+          18,
+          8,
+          19,
+          11,
+          20,
+          15
+        ],
+        "line-dasharray": [
+          0.35,
+          0.65
+        ],
+        "line-offset": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            5.8,
+            "mid",
+            5.0,
+            3.8
+          ],
+          16,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            9.45,
+            "mid",
+            8.2,
+            6.95
+          ],
+          17,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            14.4,
+            "mid",
+            12.9,
+            10.4
+          ],
+          18,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            24.85,
+            "mid",
+            21.85,
+            16.85
+          ],
+          19,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            45.3,
+            "mid",
+            39.3,
+            29.3
+          ],
+          20,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "highway"
+              ],
+              [
+                "motorway",
+                "motorway_link",
+                "trunk",
+                "trunk_link",
+                "primary",
+                "primary_link"
+              ],
+              "big",
+              [
+                "secondary",
+                "secondary_link",
+                "tertiary",
+                "tertiary_link"
+              ],
+              "mid",
+              "minor"
+            ],
+            "big",
+            85.0,
+            "mid",
+            73.0,
+            53.5
+          ]
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0,
+          15,
+          1
+        ]
+      }
     },
     {
       "id": "road-casing-track-path",
@@ -1197,7 +4273,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#D6D3CC",
+        "line-color": "#D6D2CC",
         "line-width": [
           "interpolate",
           [
@@ -1251,6 +4327,17 @@
             4.62,
             8.4
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            7.59,
+            13.8
+          ],
           18,
           [
             "match",
@@ -1259,8 +4346,41 @@
               "highway"
             ],
             "service",
-            8.91,
-            16.2
+            13.59,
+            24.7
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            25.63,
+            46.6
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            50.05,
+            91.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            193.6,
+            352.0
           ]
         ],
         "line-opacity": [
@@ -1329,7 +4449,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#D6D3CC",
+        "line-color": "#D5D3CC",
         "line-width": [
           "interpolate",
           [
@@ -1340,15 +4460,95 @@
             "zoom"
           ],
           12,
-          1.6,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            1.6,
+            28
+          ],
           13,
-          2.4,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            2.4,
+            28
+          ],
           14,
-          3.6,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            3.6,
+            28
+          ],
           16,
-          8.4,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            8.4,
+            28
+          ],
+          17,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            13.8,
+            28
+          ],
           18,
-          16.2
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            24.7,
+            28
+          ],
+          19,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            46.6,
+            28
+          ],
+          20,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            91.0,
+            28
+          ],
+          22,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            352.0,
+            28
+          ]
         ],
         "line-opacity": [
           "interpolate",
@@ -1400,7 +4600,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#D3CDBF",
+        "line-color": "#D2CDBF",
         "line-width": [
           "interpolate",
           [
@@ -1478,6 +4678,23 @@
             6.44,
             9.9
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            10.27,
+            15.8
+          ],
           18,
           [
             "match",
@@ -1492,8 +4709,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            11.83,
-            18.2
+            18.66,
+            28.7
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            35.49,
+            54.6
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            69.55,
+            107.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            270.4,
+            416.0
           ]
         ],
         "line-opacity": [
@@ -1559,7 +4827,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#CCBE98",
+        "line-color": "#DFE3E6",
         "line-width": [
           "interpolate",
           [
@@ -1637,6 +4905,23 @@
             7.09,
             10.9
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            12.22,
+            18.8
+          ],
           18,
           [
             "match",
@@ -1651,8 +4936,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            13.13,
-            20.2
+            22.56,
+            34.7
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            43.29,
+            66.6
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            84.5,
+            130.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            331.5,
+            510.0
           ]
         ],
         "line-opacity": [
@@ -1718,7 +5054,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#C6AA6C",
+        "line-color": "#DCD5C2",
         "line-width": [
           "interpolate",
           [
@@ -1830,6 +5166,23 @@
             7.74,
             11.9
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            13.52,
+            20.8
+          ],
           18,
           [
             "match",
@@ -1844,8 +5197,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            14.43,
-            22.2
+            25.16,
+            38.7
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            48.49,
+            74.6
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            94.9,
+            146.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            372.45,
+            573.0
           ]
         ],
         "line-opacity": [
@@ -1926,8 +5330,8 @@
             true,
             false
           ],
-          "#B48E3C",
-          "#A9802A"
+          "#E0C272",
+          "#D5B253"
         ],
         "line-width": [
           "interpolate",
@@ -2057,6 +5461,23 @@
             8.71,
             13.4
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            14.17,
+            21.8
+          ],
           18,
           [
             "match",
@@ -2071,8 +5492,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            16.38,
-            25.2
+            26.46,
+            40.7
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            51.09,
+            78.6
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            100.1,
+            154.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            393.25,
+            605.0
           ]
         ],
         "line-opacity": [
@@ -2194,6 +5666,17 @@
             3.3,
             6.0
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            6.05,
+            11.0
+          ],
           18,
           [
             "match",
@@ -2202,8 +5685,41 @@
               "highway"
             ],
             "service",
-            7.15,
-            13.0
+            11.83,
+            21.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            23.65,
+            43.0
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            47.85,
+            87.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            "service",
+            190.85,
+            347.0
           ]
         ],
         "line-opacity": [
@@ -2283,15 +5799,95 @@
             "zoom"
           ],
           12,
-          0.4,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            0.4,
+            28
+          ],
           13,
-          1.0,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            1.0,
+            28
+          ],
           14,
-          2.0,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            2.0,
+            28
+          ],
           16,
-          6.0,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            6.0,
+            28
+          ],
+          17,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            11.0,
+            28
+          ],
           18,
-          13.0
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            21.5,
+            28
+          ],
+          19,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            43.0,
+            28
+          ],
+          20,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            87.0,
+            28
+          ],
+          22,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            347.0,
+            28
+          ]
         ],
         "line-opacity": [
           "interpolate",
@@ -2421,6 +6017,23 @@
             4.88,
             7.5
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            8.45,
+            13.0
+          ],
           18,
           [
             "match",
@@ -2435,8 +6048,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            9.75,
-            15.0
+            16.57,
+            25.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            33.15,
+            51.0
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            66.95,
+            103.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            267.15,
+            411.0
           ]
         ],
         "line-opacity": [
@@ -2487,7 +6151,7 @@
             "zoom"
           ],
           9,
-          "#DDD2B4",
+          "#DDD2B5",
           12,
           "#FFFAEE",
           16,
@@ -2570,6 +6234,23 @@
             5.53,
             8.5
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            10.4,
+            16.0
+          ],
           18,
           [
             "match",
@@ -2584,8 +6265,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            11.05,
-            17.0
+            20.48,
+            31.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            40.95,
+            63.0
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            81.9,
+            126.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            328.25,
+            505.0
           ]
         ],
         "line-opacity": [
@@ -2642,7 +6374,7 @@
           12,
           "#F8E8BC",
           16,
-          "#FCF1D4"
+          "#FCF0D4"
         ],
         "line-width": [
           "interpolate",
@@ -2755,6 +6487,23 @@
             6.17,
             9.5
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            11.7,
+            18.0
+          ],
           18,
           [
             "match",
@@ -2769,8 +6518,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            12.35,
-            19.0
+            23.07,
+            35.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            46.15,
+            71.0
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            92.3,
+            142.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            369.2,
+            568.0
           ]
         ],
         "line-opacity": [
@@ -2836,8 +6636,8 @@
               true,
               false
             ],
-            "#D2A443",
-            "#C9962E"
+            "#E3BF64",
+            "#DCB249"
           ],
           8,
           [
@@ -2855,8 +6655,8 @@
               true,
               false
             ],
-            "#E0BA5E",
-            "#D9AE48"
+            "#EDCF7D",
+            "#E7C569"
           ],
           12,
           [
@@ -2874,8 +6674,8 @@
               true,
               false
             ],
-            "#F2D27F",
-            "#EDC765"
+            "#F9E19B",
+            "#F6D884"
           ],
           16,
           [
@@ -2893,8 +6693,8 @@
               true,
               false
             ],
-            "#F7E0A0",
-            "#F4D684"
+            "#FDEBB2",
+            "#FBE397"
           ]
         ],
         "line-width": [
@@ -3025,6 +6825,23 @@
             7.15,
             11.0
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            12.35,
+            19.0
+          ],
           18,
           [
             "match",
@@ -3039,8 +6856,59 @@
               "secondary_link",
               "tertiary_link"
             ],
-            14.3,
-            22.0
+            24.38,
+            37.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            48.75,
+            75.0
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            97.5,
+            150.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway_link",
+              "trunk_link",
+              "primary_link",
+              "secondary_link",
+              "tertiary_link"
+            ],
+            390.0,
+            600.0
           ]
         ],
         "line-opacity": [
@@ -3074,64 +6942,550 @@
       ]
     },
     {
-      "id": "building-3d-osm",
-      "type": "fill-extrusion",
-      "source": "local-osm-polygons",
-      "source-layer": "planet_osm_polygon",
-      "minzoom": 13,
-      "filter": [
-        "has",
-        "building"
-      ],
+      "id": "road-centerline-marking",
+      "type": "line",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 17,
       "layout": {
-        "visibility": "visible"
+        "line-cap": "butt",
+        "line-join": "round"
       },
-      "paint": {
-        "fill-extrusion-color": "#DDD8D0",
-        "fill-extrusion-height": [
-          "coalesce",
+      "filter": [
+        "all",
+        [
+          "match",
           [
-            "to-number",
+            "get",
+            "highway"
+          ],
+          [
+            "primary",
+            "secondary",
+            "tertiary",
+            "residential",
+            "unclassified"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "match",
             [
               "get",
-              "height"
+              "oneway"
             ],
-            null
+            [
+              "yes",
+              "true",
+              "1",
+              "-1"
+            ],
+            true,
+            false
+          ]
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "junction"
+          ],
+          "roundabout"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "tunnel"
+          ],
+          "yes"
+        ]
+      ],
+      "paint": {
+        "line-color": "#D9D2BD",
+        "line-dasharray": [
+          5,
+          5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
           ],
           [
-            "*",
-            [
-              "coalesce",
-              [
-                "to-number",
-                [
-                  "get",
-                  "building:levels"
-                ],
-                null
-              ],
-              3
-            ],
-            3.5
+            "zoom"
           ],
-          12
+          17,
+          0.7,
+          19,
+          1.5,
+          21,
+          3
         ],
-        "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": 0.85
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0,
+          17.6,
+          0.9
+        ]
       }
     },
     {
-      "id": "building-3d",
-      "type": "fill-extrusion",
-      "source": "overture_buildings",
-      "source-layer": "overture_building",
-      "minzoom": 13,
+      "id": "approved-road-centerline-marking",
+      "type": "line",
+      "source": "approved_roads",
+      "source-layer": "approved_roads",
+      "minzoom": 17,
       "layout": {
-        "visibility": "visible"
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "primary",
+            "secondary",
+            "tertiary",
+            "residential",
+            "unclassified"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "match",
+            [
+              "get",
+              "oneway"
+            ],
+            [
+              1,
+              -1
+            ],
+            true,
+            false
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#D9D2BD",
+        "line-dasharray": [
+          5,
+          5
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            0.7,
+            28
+          ],
+          19,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            1.5,
+            28
+          ],
+          21,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            3,
+            28
+          ]
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0,
+          17.6,
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "road-motorway-highlight",
+      "type": "line",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 11,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "motorway",
+            "trunk"
+          ],
+          true,
+          false
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "tunnel"
+          ],
+          "yes"
+        ]
+      ],
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "trunk",
+              "trunk_link"
+            ],
+            true,
+            false
+          ],
+          "#FFF3D1",
+          "#FEF7DA"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.78,
+          12,
+          1.14,
+          14,
+          1.8,
+          16,
+          3.3,
+          17,
+          5.7,
+          18,
+          11.25,
+          19,
+          22.5,
+          20,
+          45.0,
+          22,
+          180.0
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0,
+          12.5,
+          0.85
+        ]
+      }
+    },
+    {
+      "id": "tunnel-centerline",
+      "type": "line",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 14.5,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "tunnel"
+          ],
+          "yes"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "residential",
+            "unclassified",
+            "living_street",
+            "motorway_link",
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round"
       },
       "paint": {
-        "fill-extrusion-color": "#DDD8D0",
-        "fill-extrusion-height": [
+        "line-color": "#8A8274",
+        "line-dasharray": [
+          1.4,
+          1.6
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0.6,
+          17,
+          1.4,
+          19,
+          2.2
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15.5,
+          0.85
+        ]
+      }
+    },
+    {
+      "id": "pedestrian-crossings",
+      "type": "line",
+      "source": "road_crossings",
+      "source-layer": "road_crossings",
+      "minzoom": 17,
+      "filter": [
+        "!=",
+        [
+          "get",
+          "ctype"
+        ],
+        "unmarked"
+      ],
+      "layout": {
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#BDB5A6",
+        "line-dasharray": [
+          0.17,
+          0.17
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          5.9,
+          20,
+          47.4
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.0,
+          17.5,
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "speed-bump-base",
+      "type": "line",
+      "source": "speed_bumps",
+      "source-layer": "speed_bumps",
+      "minzoom": 16,
+      "layout": {
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#2F2B26",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          2.2,
+          17,
+          4.4,
+          20,
+          35.2
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.0,
+          16.5,
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "speed-bump-stripes",
+      "type": "line",
+      "source": "speed_bumps",
+      "source-layer": "speed_bumps",
+      "minzoom": 16,
+      "layout": {
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#F2B704",
+        "line-dasharray": [
+          1.2,
+          1.2
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          2.2,
+          17,
+          4.4,
+          20,
+          35.2
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.0,
+          16.5,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "road-construction",
+      "type": "line",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 13,
+      "filter": [
+        "==",
+        [
+          "get",
+          "highway"
+        ],
+        "construction"
+      ],
+      "layout": {
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#E08A3C",
+        "line-dasharray": [
+          1.2,
+          1.2
+        ],
+        "line-width": [
           "interpolate",
           [
             "linear"
@@ -3140,53 +7494,282 @@
             "zoom"
           ],
           13,
+          1.2,
+          16,
+          3,
+          19,
+          6
+        ]
+      }
+    },
+    {
+      "id": "road-closed-access",
+      "type": "line",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        [
+          "==",
           [
-            "*",
+            "get",
+            "access"
+          ],
+          "no"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "primary",
+            "secondary",
+            "tertiary",
+            "residential",
+            "unclassified",
+            "living_street",
+            "trunk"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#D7483A",
+        "line-dasharray": [
+          1.5,
+          1.0
+        ],
+        "line-opacity": 0.85,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          1.5,
+          18,
+          3.5,
+          20,
+          6
+        ]
+      }
+    },
+    {
+      "id": "building-3d-osm",
+      "type": "fill-extrusion",
+      "source": "local-osm-polygons",
+      "source-layer": "planet_osm_polygon",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "building"
+        ],
+        "__never__"
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": "#DCE1E6",
+        "fill-extrusion-height": [
+          "to-number",
+          [
+            "coalesce",
+            [
+              "get",
+              "height"
+            ],
+            [
+              "*",
+              3.4,
+              [
+                "to-number",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "building:levels"
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ]
+        ],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-opacity": 0.85,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "building-3d",
+      "type": "fill-extrusion",
+      "source": "overture_buildings",
+      "source-layer": "overture_building",
+      "minzoom": 15,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "class"
+            ],
+            ""
+          ],
+          [
+            "mosque",
+            "religious",
+            "church",
+            "cathedral",
+            "synagogue",
+            "temple",
+            "chapel"
+          ],
+          "#CBE8DE",
+          [
+            "hospital",
+            "clinic"
+          ],
+          "#F3D0D6",
+          [
+            "school",
+            "university",
+            "college",
+            "kindergarten"
+          ],
+          "#D4DAF3",
+          [
+            "government",
+            "civic",
+            "public",
+            "fire_station",
+            "police",
+            "courthouse"
+          ],
+          "#CEE0F4",
+          [
+            "hotel",
+            "dormitory"
+          ],
+          "#EFD2E2",
+          [
+            "industrial",
+            "warehouse",
+            "factory",
+            "service",
+            "garage",
+            "parking"
+          ],
+          "#D3D7DE",
+          [
+            "stadium",
+            "sports_centre",
+            "grandstand"
+          ],
+          "#CFEAD2",
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
             [
               "coalesce",
               [
                 "to-number",
                 [
                   "get",
-                  "num_floors"
+                  "height"
                 ],
                 null
               ],
-              3
+              12
             ],
-            2.5
-          ],
-          17,
+            0,
+            "#E1E5EB",
+            30,
+            "#E7ECF0",
+            80,
+            "#EEF1F6",
+            150,
+            "#DAE6F2",
+            300,
+            "#BFD6EA"
+          ]
+        ],
+        "fill-extrusion-height": [
+          "case",
           [
-            "coalesce",
+            "has",
+            "ogc_fid"
+          ],
+          [
+            "to-number",
             [
-              "to-number",
+              "coalesce",
               [
                 "get",
                 "height"
               ],
-              null
-            ],
-            [
-              "*",
               [
-                "coalesce",
+                "*",
+                3.4,
                 [
                   "to-number",
                   [
-                    "get",
-                    "num_floors"
-                  ],
-                  null
-                ],
-                3
-              ],
-              3.5
-            ],
-            12
-          ]
+                    "coalesce",
+                    [
+                      "get",
+                      "num_floors"
+                    ],
+                    [
+                      "+",
+                      2,
+                      [
+                        "%",
+                        [
+                          "to-number",
+                          [
+                            "get",
+                            "ogc_fid"
+                          ],
+                          0
+                        ],
+                        3
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          1
         ],
-        "fill-extrusion-base": 0,
+        "fill-extrusion-base": [
+          "case",
+          [
+            "has",
+            "ogc_fid"
+          ],
+          0,
+          0
+        ],
         "fill-extrusion-opacity": [
           "interpolate",
           [
@@ -3195,11 +7778,631 @@
           [
             "zoom"
           ],
-          13,
-          0.6,
-          16,
-          0.9
+          15,
+          0.55,
+          16.5,
+          0.92
+        ],
+        "fill-extrusion-vertical-gradient": true
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "get",
+            "has_parts"
+          ],
+          true
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "id"
+            ],
+            [
+              "literal",
+              [
+                "237cb317-c51c-4c1b-bf99-f30406b3c480",
+                "93afe4b7-5308-40c0-af9a-4a5f6a863554",
+                "958040b6-b75f-4103-a977-1344fac88714",
+                "aba8ea6f-2c7f-424b-be89-b0366ba4d45a",
+                "f6a23c9e-c5f4-4610-aac1-b5d4cb142daf"
+              ]
+            ]
+          ]
         ]
+      ]
+    },
+    {
+      "id": "building-parts-3d",
+      "type": "fill-extrusion",
+      "source": "building_parts",
+      "minzoom": 15,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "tint"
+          ],
+          "dome",
+          "#DCC07A",
+          "canopy",
+          "#ECE8E0",
+          [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "coalesce",
+              [
+                "get",
+                "top_m"
+              ],
+              12
+            ],
+            0,
+            "#E1E5EB",
+            30,
+            "#E7EBF0",
+            80,
+            "#EEF1F6",
+            150,
+            "#DAE6F2",
+            300,
+            "#BFD5EA"
+          ]
+        ],
+        "fill-extrusion-base": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "base_m"
+          ],
+          0
+        ],
+        "fill-extrusion-height": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "top_m"
+          ],
+          1
+        ],
+        "fill-extrusion-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.55,
+          16.5,
+          0.92
+        ],
+        "fill-extrusion-vertical-gradient": true
+      },
+      "source-layer": "building_parts"
+    },
+    {
+      "id": "landmarks-3d",
+      "type": "fill-extrusion",
+      "source": "landmarks_3d",
+      "minzoom": 14,
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "mat"
+          ],
+          "sand",
+          "#E7D2A2",
+          "lime",
+          "#E6DEC9",
+          "earth",
+          "#CDB083",
+          "brick",
+          "#BE9166",
+          "conc",
+          "#CDCAC2",
+          "white",
+          "#F3F0EA",
+          "teal",
+          "#3FB0A6",
+          "bronze",
+          "#B08A55",
+          "basalt",
+          "#6E6A66",
+          "#D8D3C8"
+        ],
+        "fill-extrusion-base": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "base_m"
+          ],
+          0
+        ],
+        "fill-extrusion-height": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "top_m"
+          ],
+          1
+        ],
+        "fill-extrusion-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.88,
+          16,
+          0.98
+        ],
+        "fill-extrusion-vertical-gradient": true
+      },
+      "source-layer": "landmarks_3d"
+    },
+    {
+      "id": "objects-3d-large",
+      "type": "fill-extrusion",
+      "source": "objects_3d",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "lamp_pole",
+                "lamp_head",
+                "wall",
+                "retaining",
+                "citywall"
+              ]
+            ]
+          ]
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "sig_pole",
+                "sig_box",
+                "sig_green",
+                "sig_amber",
+                "sig_red"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          "lamp_pole",
+          "#8D9196",
+          "lamp_head",
+          "#F6E6B0",
+          "wall",
+          "#D3CCBE",
+          "retaining",
+          "#BEB6A6",
+          "citywall",
+          "#CDB890",
+          "pylon",
+          "#8B9298",
+          "wire",
+          "#595F66",
+          "tank",
+          "#E6E3DB",
+          "silo",
+          "#D9D5CA",
+          "gas",
+          "#D6D2C8",
+          "watertower",
+          "#D9D5CA",
+          "chimney",
+          "#C7C1B6",
+          "cooler",
+          "#D2CEC3",
+          "stand",
+          "#CFCABD",
+          "mast",
+          "#8C9298",
+          "rail_deck",
+          "#CFC9BF",
+          "rail_wall",
+          "#B8B2A5",
+          "rail_track",
+          "#4A4D52",
+          "rail_pier",
+          "#A8A196",
+          "sig_pole",
+          "#6F737A",
+          "sig_box",
+          "#2B2E33",
+          "sig_green",
+          "#2FB36B",
+          "sig_amber",
+          "#F2B52A",
+          "sig_red",
+          "#E5433A",
+          "#D3CFC4"
+        ],
+        "fill-extrusion-base": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "base_m"
+          ],
+          0
+        ],
+        "fill-extrusion-height": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "top_m"
+          ],
+          1
+        ],
+        "fill-extrusion-opacity": 0.96,
+        "fill-extrusion-vertical-gradient": true
+      },
+      "source-layer": "objects_3d"
+    },
+    {
+      "id": "objects-3d-small",
+      "type": "fill-extrusion",
+      "source": "objects_3d",
+      "minzoom": 16.3,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "lamp_pole",
+            "lamp_head",
+            "wall",
+            "retaining",
+            "citywall"
+          ]
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          "lamp_pole",
+          "#8C9196",
+          "lamp_head",
+          "#F5E7B0",
+          "wall",
+          "#D3CCBD",
+          "retaining",
+          "#BDB6A6",
+          "citywall",
+          "#CDB890",
+          "pylon",
+          "#8B9298",
+          "wire",
+          "#5A5F66",
+          "tank",
+          "#E6E3DB",
+          "silo",
+          "#D9D5CA",
+          "gas",
+          "#D5D2C8",
+          "watertower",
+          "#DAD5CA",
+          "chimney",
+          "#C7C1B6",
+          "cooler",
+          "#D2CEC3",
+          "stand",
+          "#CFCABD",
+          "mast",
+          "#8B9298",
+          "rail_deck",
+          "#CFC9BE",
+          "rail_wall",
+          "#B9B2A4",
+          "rail_track",
+          "#4A4D52",
+          "rail_pier",
+          "#A8A196",
+          "sig_pole",
+          "#6F747A",
+          "sig_box",
+          "#2B2D33",
+          "sig_green",
+          "#2FB36A",
+          "sig_amber",
+          "#F2B52A",
+          "sig_red",
+          "#E5433A",
+          "#D2CFC4"
+        ],
+        "fill-extrusion-base": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "base_m"
+          ],
+          0
+        ],
+        "fill-extrusion-height": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "top_m"
+          ],
+          1
+        ],
+        "fill-extrusion-opacity": 0.96,
+        "fill-extrusion-vertical-gradient": true
+      },
+      "source-layer": "objects_3d"
+    },
+    {
+      "id": "objects-3d-signals",
+      "type": "fill-extrusion",
+      "source": "objects_3d",
+      "minzoom": 17.4,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "sig_pole",
+            "sig_box",
+            "sig_green",
+            "sig_amber",
+            "sig_red"
+          ]
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          "lamp_pole",
+          "#8D9196",
+          "lamp_head",
+          "#F6E7AF",
+          "wall",
+          "#D3CBBD",
+          "retaining",
+          "#BDB6A5",
+          "citywall",
+          "#CDB890",
+          "pylon",
+          "#8B9298",
+          "wire",
+          "#5A5F66",
+          "tank",
+          "#E6E3DB",
+          "silo",
+          "#D9D5CA",
+          "gas",
+          "#D6D2C8",
+          "watertower",
+          "#D9D5CA",
+          "chimney",
+          "#C7C0B6",
+          "cooler",
+          "#D2CEC3",
+          "stand",
+          "#CECABD",
+          "mast",
+          "#8B9298",
+          "rail_deck",
+          "#CFC9BE",
+          "rail_wall",
+          "#B9B3A5",
+          "rail_track",
+          "#4B4D52",
+          "rail_pier",
+          "#A8A196",
+          "sig_pole",
+          "#70747A",
+          "sig_box",
+          "#2B2E33",
+          "sig_green",
+          "#2FB36B",
+          "sig_amber",
+          "#F2B52A",
+          "sig_red",
+          "#E5433A",
+          "#D3CFC5"
+        ],
+        "fill-extrusion-base": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "base_m"
+          ],
+          0
+        ],
+        "fill-extrusion-height": [
+          "case",
+          [
+            "has",
+            "gid"
+          ],
+          [
+            "get",
+            "top_m"
+          ],
+          1
+        ],
+        "fill-extrusion-opacity": 0.96,
+        "fill-extrusion-vertical-gradient": true
+      },
+      "source-layer": "objects_3d"
+    },
+    {
+      "id": "building-selected-3d",
+      "type": "fill-extrusion",
+      "source": "overture_buildings",
+      "source-layer": "overture_building",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "id"
+        ],
+        "__none__"
+      ],
+      "paint": {
+        "fill-extrusion-color": "#F3C14E",
+        "fill-extrusion-opacity": 0.95,
+        "fill-extrusion-height": [
+          "case",
+          [
+            "has",
+            "ogc_fid"
+          ],
+          [
+            "to-number",
+            [
+              "coalesce",
+              [
+                "get",
+                "height"
+              ],
+              [
+                "*",
+                3.4,
+                [
+                  "to-number",
+                  [
+                    "coalesce",
+                    [
+                      "get",
+                      "num_floors"
+                    ],
+                    [
+                      "+",
+                      2,
+                      [
+                        "%",
+                        [
+                          "to-number",
+                          [
+                            "get",
+                            "ogc_fid"
+                          ],
+                          0
+                        ],
+                        3
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          1
+        ],
+        "fill-extrusion-vertical-gradient": true
       }
     },
     {
@@ -3305,7 +8508,7 @@
         ]
       },
       "paint": {
-        "line-color": "#8F887E",
+        "line-color": "#8F897E",
         "line-width": [
           "interpolate",
           [
@@ -3408,6 +8611,37 @@
             10.9,
             9.4
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            22.8,
+            [
+              "primary",
+              "primary_link"
+            ],
+            21.8,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            19.8,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            16.8,
+            14.8
+          ],
           18,
           [
             "match",
@@ -3421,23 +8655,116 @@
               "trunk",
               "trunk_link"
             ],
-            26.2,
+            41.7,
             [
               "primary",
               "primary_link"
             ],
-            23.2,
+            39.7,
             [
               "secondary",
               "secondary_link"
             ],
-            21.2,
+            35.7,
             [
               "tertiary",
               "tertiary_link"
             ],
-            19.2,
-            17.2
+            29.7,
+            25.7
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            79.6,
+            [
+              "primary",
+              "primary_link"
+            ],
+            75.6,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            67.6,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            55.6,
+            47.6
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            155.0,
+            [
+              "primary",
+              "primary_link"
+            ],
+            147.0,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            131.0,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            108.0,
+            92.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            606.0,
+            [
+              "primary",
+              "primary_link"
+            ],
+            574.0,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            511.0,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            417.0,
+            353.0
           ]
         ]
       }
@@ -3555,28 +8882,28 @@
             "motorway",
             "motorway_link"
           ],
-          "#EDC765",
+          "#EDC665",
           [
             "trunk",
             "trunk_link"
           ],
-          "#F2D27F",
+          "#F2D280",
           [
             "primary",
             "primary_link"
           ],
-          "#F8E8BC",
+          "#F8E9BC",
           [
             "secondary",
             "secondary_link"
           ],
-          "#FFFAEE",
+          "#FFF9EE",
           [
             "tertiary",
             "tertiary_link"
           ],
           "#FFFFFF",
-          "#FFFFFF"
+          "#FFFFFE"
         ],
         "line-width": [
           "interpolate",
@@ -3680,6 +9007,37 @@
             7.5,
             6.0
           ],
+          17,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            19.0,
+            [
+              "primary",
+              "primary_link"
+            ],
+            18.0,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            16.0,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            13.0,
+            11.0
+          ],
           18,
           [
             "match",
@@ -3693,26 +9051,1483 @@
               "trunk",
               "trunk_link"
             ],
-            22.0,
+            37.5,
             [
               "primary",
               "primary_link"
             ],
-            19.0,
+            35.5,
             [
               "secondary",
               "secondary_link"
             ],
-            17.0,
+            31.5,
             [
               "tertiary",
               "tertiary_link"
             ],
-            15.0,
-            13.0
+            25.5,
+            21.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            75.0,
+            [
+              "primary",
+              "primary_link"
+            ],
+            71.0,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            63.0,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            51.0,
+            43.0
+          ],
+          20,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            150.0,
+            [
+              "primary",
+              "primary_link"
+            ],
+            142.0,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            126.0,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            103.0,
+            87.0
+          ],
+          22,
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link",
+              "trunk",
+              "trunk_link"
+            ],
+            600.0,
+            [
+              "primary",
+              "primary_link"
+            ],
+            568.0,
+            [
+              "secondary",
+              "secondary_link"
+            ],
+            505.0,
+            [
+              "tertiary",
+              "tertiary_link"
+            ],
+            411.0,
+            347.0
           ]
         ]
       }
+    },
+    {
+      "id": "bridge-deck-3d",
+      "type": "fill-extrusion",
+      "source": "bridge_parts",
+      "source-layer": "bridge_parts",
+      "minzoom": 15.5,
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "deck",
+          "pier"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "part"
+            ],
+            "pier"
+          ],
+          "#A8A197",
+          [
+            "match",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "motorway",
+              "motorway_link"
+            ],
+            "#F4D684",
+            [
+              "trunk",
+              "trunk_link"
+            ],
+            "#F7E0A0",
+            [
+              "primary",
+              "primary_link"
+            ],
+            "#FCF1D4",
+            "#FFFFFE"
+          ]
+        ],
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "bridge-rail-3d",
+      "type": "fill-extrusion",
+      "source": "bridge_parts",
+      "source-layer": "bridge_parts",
+      "minzoom": 15.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "part"
+        ],
+        "rail"
+      ],
+      "paint": {
+        "fill-extrusion-color": "#BAB2A6",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1
+      }
+    },
+    {
+      "id": "footbridge-tower-3d",
+      "type": "fill-extrusion",
+      "source": "bridge_parts",
+      "source-layer": "bridge_parts",
+      "minzoom": 15.5,
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "ftower"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": "#8FAFBD",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "footbridge-deck-3d",
+      "type": "fill-extrusion",
+      "source": "bridge_parts",
+      "source-layer": "bridge_parts",
+      "minzoom": 15.5,
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "fdeck"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": "#B7D0D9",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "footbridge-rail-3d",
+      "type": "fill-extrusion",
+      "source": "bridge_parts",
+      "source-layer": "bridge_parts",
+      "minzoom": 15.5,
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "frail"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": "#4F7F94",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "tunnel-portal-wall-3d",
+      "type": "fill-extrusion",
+      "source": "tunnel_portals",
+      "source-layer": "tunnel_portals",
+      "minzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "part"
+        ],
+        "wall"
+      ],
+      "paint": {
+        "fill-extrusion-color": "#CFC9BA",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "id": "tunnel-portal-roof-3d",
+      "type": "fill-extrusion",
+      "source": "tunnel_portals",
+      "source-layer": "tunnel_portals",
+      "minzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "part"
+        ],
+        "roof"
+      ],
+      "paint": {
+        "fill-extrusion-color": "#AEA899",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "type": "fill-extrusion",
+      "source": "mosque_parts",
+      "source-layer": "mosque_parts",
+      "minzoom": 16,
+      "id": "mosque-body-3d",
+      "filter": [
+        "==",
+        [
+          "get",
+          "part"
+        ],
+        "body"
+      ],
+      "paint": {
+        "fill-extrusion-color": "#EEE8DF",
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "type": "fill-extrusion",
+      "source": "mosque_parts",
+      "source-layer": "mosque_parts",
+      "minzoom": 16,
+      "id": "mosque-dome-3d",
+      "filter": [
+        "==",
+        [
+          "get",
+          "part"
+        ],
+        "dome"
+      ],
+      "paint": {
+        "fill-extrusion-color": [
+          "coalesce",
+          [
+            "get",
+            "tint"
+          ],
+          "#6CB9AE"
+        ],
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "type": "fill-extrusion",
+      "source": "mosque_parts",
+      "source-layer": "mosque_parts",
+      "minzoom": 16,
+      "id": "mosque-minaret-3d",
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "shaft",
+          "balcony"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "part"
+          ],
+          "balcony",
+          "#D8CFBF",
+          "#F4F0E6"
+        ],
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "type": "fill-extrusion",
+      "source": "mosque_parts",
+      "source-layer": "mosque_parts",
+      "minzoom": 16,
+      "id": "mosque-church-3d",
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "bell",
+          "spire",
+          "cross"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "part"
+          ],
+          "bell",
+          "#EDE8DC",
+          "spire",
+          "#7A8794",
+          "#E5B94E"
+        ],
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
+      "type": "fill-extrusion",
+      "source": "mosque_parts",
+      "source-layer": "mosque_parts",
+      "minzoom": 16,
+      "id": "mosque-top-3d",
+      "filter": [
+        "match",
+        [
+          "get",
+          "part"
+        ],
+        [
+          "cap",
+          "finial"
+        ],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-extrusion-color": [
+          "match",
+          [
+            "get",
+            "part"
+          ],
+          "finial",
+          "#E5BA4F",
+          [
+            "coalesce",
+            [
+              "get",
+              "tint"
+            ],
+            "#6BB9AE"
+          ]
+        ],
+        "fill-extrusion-base": [
+          "get",
+          "base_m"
+        ],
+        "fill-extrusion-height": [
+          "get",
+          "top_m"
+        ],
+        "fill-extrusion-opacity": 1
+      }
+    },
+    {
+      "id": "tree-3d-shadow",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "tree"
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.13,
+          16,
+          0.2,
+          17,
+          0.3,
+          18,
+          0.56,
+          19,
+          1.1,
+          20,
+          2.1
+        ],
+        "icon-image": "tree-shadow3d",
+        "icon-pitch-alignment": "map",
+        "icon-rotation-alignment": "map",
+        "icon-offset": [
+          13,
+          -7
+        ]
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0,
+          15.6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tree-row-3d-shadow",
+      "type": "symbol",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "tree_row"
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.13,
+          16,
+          0.2,
+          17,
+          0.3,
+          18,
+          0.56,
+          19,
+          1.1,
+          20,
+          2.1
+        ],
+        "icon-image": "tree-shadow3d",
+        "symbol-placement": "line",
+        "symbol-spacing": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          3,
+          16,
+          5,
+          17,
+          10,
+          18,
+          20,
+          19,
+          40,
+          20,
+          80
+        ],
+        "icon-pitch-alignment": "map",
+        "icon-rotation-alignment": "map",
+        "icon-offset": [
+          13,
+          -7
+        ],
+        "icon-keep-upright": false
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0,
+          15.6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tree-row-3d",
+      "type": "symbol",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "tree_row"
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.13,
+          16,
+          0.2,
+          17,
+          0.3,
+          18,
+          0.56,
+          19,
+          1.1,
+          20,
+          2.1
+        ],
+        "icon-image": "tree-round",
+        "symbol-placement": "line",
+        "symbol-spacing": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          3,
+          16,
+          5,
+          17,
+          10,
+          18,
+          20,
+          19,
+          40,
+          20,
+          80
+        ],
+        "icon-anchor": "bottom",
+        "icon-pitch-alignment": "viewport",
+        "icon-rotation-alignment": "viewport"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0,
+          15.6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tree-3d",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "natural"
+        ],
+        "tree"
+      ],
+      "layout": {
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-size": [
+          "interpolate",
+          [
+            "exponential",
+            2
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.13,
+          16,
+          0.2,
+          17,
+          0.3,
+          18,
+          0.56,
+          19,
+          1.1,
+          20,
+          2.1
+        ],
+        "icon-image": [
+          "case",
+          [
+            "==",
+            [
+              "%",
+              [
+                "abs",
+                [
+                  "to-number",
+                  [
+                    "get",
+                    "osm_id"
+                  ],
+                  0
+                ]
+              ],
+              4
+            ],
+            0
+          ],
+          "tree-palm",
+          "tree-round"
+        ],
+        "icon-anchor": "bottom",
+        "icon-pitch-alignment": "viewport",
+        "icon-rotation-alignment": "viewport",
+        "symbol-z-order": "viewport-y"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0,
+          15.6,
+          1
+        ]
+      }
+    },
+    {
+      "id": "sign-roadworks",
+      "type": "symbol",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 15,
+      "filter": [
+        "==",
+        [
+          "get",
+          "highway"
+        ],
+        "construction"
+      ],
+      "layout": {
+        "icon-image": "sign-roadworks",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.69,
+          18,
+          1.06
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport",
+        "symbol-placement": "line-center"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15,
+          0.0,
+          15.5,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-road-closed",
+      "type": "symbol",
+      "source": "local-osm-lines",
+      "source-layer": "planet_osm_line",
+      "minzoom": 16,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "access"
+          ],
+          "no"
+        ],
+        [
+          "match",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "primary",
+            "secondary",
+            "tertiary",
+            "residential",
+            "unclassified",
+            "living_street",
+            "trunk"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "icon-image": "sign-no-entry",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.69,
+          19,
+          1.12
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport",
+        "symbol-placement": "line-center"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.0,
+          16.5,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-speed-bump",
+      "type": "symbol",
+      "source": "speed_bumps",
+      "source-layer": "speed_bumps",
+      "minzoom": 17,
+      "filter": [
+        "has",
+        "ctype"
+      ],
+      "layout": {
+        "icon-image": "sign-speed-bump",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.69,
+          20,
+          1.12
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport",
+        "symbol-placement": "line-center"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.0,
+          17.5,
+          1.0
+        ]
+      },
+      "maxzoom": 18.6
+    },
+    {
+      "id": "sign-speed-camera",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 14.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "highway"
+        ],
+        "speed_camera"
+      ],
+      "layout": {
+        "icon-image": "sign-camera",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0.75,
+          18,
+          1.12,
+          20,
+          1.44
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport",
+        "text-field": "رادار",
+        "text-font": [
+          "IBM Plex Sans Arabic Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.2
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0.0,
+          15.0,
+          1.0
+        ],
+        "text-color": "#5B32A8",
+        "text-halo-color": "#FFFEFF",
+        "text-halo-width": 1.4,
+        "text-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.7,
+          0.0,
+          16.2,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-stop",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 17,
+      "filter": [
+        "==",
+        [
+          "get",
+          "highway"
+        ],
+        "stop"
+      ],
+      "layout": {
+        "icon-image": "sign-stop",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.62,
+          20,
+          1.06
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.0,
+          17.5,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-give-way",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 17,
+      "filter": [
+        "==",
+        [
+          "get",
+          "highway"
+        ],
+        "give_way"
+      ],
+      "layout": {
+        "icon-image": "sign-give-way",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.62,
+          20,
+          1.06
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17,
+          0.0,
+          17.5,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-level-crossing",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 14.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "railway"
+        ],
+        "level_crossing"
+      ],
+      "layout": {
+        "icon-image": "sign-level-crossing",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0.69,
+          18,
+          1.12,
+          20,
+          1.44
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport",
+        "text-field": "تقاطع سكة",
+        "text-font": [
+          "IBM Plex Sans Arabic Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.2
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0.0,
+          15.0,
+          1.0
+        ],
+        "text-color": "#B3261D",
+        "text-halo-color": "#FEFFFF",
+        "text-halo-width": 1.4,
+        "text-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.7,
+          0.0,
+          16.2,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-barrier-arm",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 16.5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "barrier"
+        ],
+        "lift_gate"
+      ],
+      "layout": {
+        "icon-image": "sign-barrier",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0.62,
+          20,
+          1.12
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16.5,
+          0.0,
+          17.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-toll",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "barrier"
+        ],
+        "toll_booth"
+      ],
+      "layout": {
+        "icon-image": "sign-toll",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.75,
+          19,
+          1.19
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport",
+        "text-field": "بوابة جباية",
+        "text-font": [
+          "IBM Plex Sans Arabic Regular"
+        ],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          1.2
+        ],
+        "text-optional": true
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.0,
+          16.5,
+          1.0
+        ],
+        "text-color": "#0D47A1",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.4,
+        "text-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          17.2,
+          0.0,
+          17.7,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "sign-traffic-light",
+      "type": "symbol",
+      "source": "local-osm-points",
+      "source-layer": "planet_osm_point",
+      "minzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "highway"
+        ],
+        "traffic_signals"
+      ],
+      "layout": {
+        "icon-image": "sign-traffic-light",
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.62,
+          18,
+          1.0,
+          20,
+          1.38
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+        "icon-pitch-alignment": "viewport"
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          16,
+          0.0,
+          16.5,
+          1.0,
+          17.4,
+          1.0,
+          17.9,
+          0.0
+        ]
+      },
+      "maxzoom": 17.9
     },
     {
       "id": "road-direction-arrows",
@@ -3840,6 +10655,105 @@
       }
     },
     {
+      "id": "approved-road-direction-arrows",
+      "type": "symbol",
+      "source": "approved_roads",
+      "source-layer": "approved_roads",
+      "minzoom": 15.5,
+      "filter": [
+        "all",
+        [
+          "match",
+          [
+            "get",
+            "highway"
+          ],
+          [
+            "motorway",
+            "motorway_link",
+            "trunk",
+            "trunk_link",
+            "primary",
+            "primary_link",
+            "secondary",
+            "secondary_link",
+            "tertiary",
+            "tertiary_link",
+            "residential",
+            "unclassified",
+            "living_street",
+            "service"
+          ],
+          true,
+          false
+        ],
+        [
+          "match",
+          [
+            "get",
+            "oneway"
+          ],
+          [
+            1,
+            -1
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 200,
+        "icon-image": "arrow",
+        "icon-rotate": [
+          "match",
+          [
+            "get",
+            "oneway"
+          ],
+          -1,
+          180,
+          0
+        ],
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0.7,
+          17,
+          0.9,
+          18,
+          1.05
+        ],
+        "icon-rotation-alignment": "map",
+        "icon-pitch-alignment": "map",
+        "icon-keep-upright": false,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": true,
+        "icon-padding": 1
+      },
+      "paint": {
+        "icon-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.5,
+          0.6,
+          16.5,
+          0.9
+        ]
+      }
+    },
+    {
       "id": "railway-label",
       "type": "symbol",
       "source": "local-osm-lines",
@@ -3867,7 +10781,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": 10,
         "symbol-placement": "line",
@@ -3882,12 +10796,12 @@
             "railway"
           ],
           "subway",
-          "#CC2233",
+          "#CC2333",
           "light_rail",
-          "#0055BB",
+          "#0155BB",
           "tram",
           "#7722AA",
-          "#4A5568"
+          "#4A5668"
         ],
         "text-halo-color": "#FFFFFF",
         "text-halo-width": 2.4,
@@ -3932,15 +10846,15 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": 11,
         "symbol-placement": "line",
         "text-letter-spacing": 0.1
       },
       "paint": {
-        "text-color": "#2E7AA8",
-        "text-halo-color": "#FFFFFF",
+        "text-color": "#2E7BA8",
+        "text-halo-color": "#FFFFFE",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -3958,14 +10872,14 @@
       "layout": {
         "text-field": "{addr:housenumber}",
         "text-font": [
-          "Noto Sans Regular"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": 9.5,
         "text-allow-overlap": false,
         "text-ignore-placement": false
       },
       "paint": {
-        "text-color": "#9A9184",
+        "text-color": "#9A9084",
         "text-halo-color": "#FFFFFF",
         "text-halo-width": 1.8,
         "text-halo-blur": 0.3
@@ -3984,14 +10898,14 @@
       "layout": {
         "text-field": "{addr:housenumber}",
         "text-font": [
-          "Noto Sans Regular"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": 9.5,
         "text-allow-overlap": false
       },
       "paint": {
         "text-color": "#9A9184",
-        "text-halo-color": "#FFFFFF",
+        "text-halo-color": "#FEFFFF",
         "text-halo-width": 1.8,
         "text-halo-blur": 0.3
       }
@@ -4214,9 +11128,17 @@
           ]
         ],
         "text-font": [
-          "Noto Sans Regular"
+          "IBM Plex Sans Arabic Regular"
         ],
-        "text-size": 10,
+        "text-size": [
+          "case",
+          [
+            "has",
+            "name"
+          ],
+          10,
+          38
+        ],
         "text-max-width": 8,
         "text-variable-anchor": [
           "top",
@@ -4229,8 +11151,8 @@
         "symbol-sort-key": 1000
       },
       "paint": {
-        "text-color": "#64748B",
-        "text-halo-color": "#FFFFFF",
+        "text-color": "#65748B",
+        "text-halo-color": "#FFFFFE",
         "text-halo-width": 2.0,
         "text-halo-blur": 0.3
       }
@@ -4365,15 +11287,23 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
-        "text-size": 10,
+        "text-size": [
+          "case",
+          [
+            "has",
+            "ogc_fid"
+          ],
+          10,
+          38
+        ],
         "text-max-width": 8,
         "text-padding": 4
       },
       "paint": {
-        "text-color": "#6B7280",
-        "text-halo-color": "#FFFFFF",
+        "text-color": "#6A7280",
+        "text-halo-color": "#FFFFFE",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -4394,7 +11324,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -4426,6 +11356,103 @@
         "has",
         "name_primary"
       ]
+    },
+    {
+      "id": "skyscraper-names",
+      "type": "symbol",
+      "source": "overture_buildings",
+      "source-layer": "overture_building",
+      "minzoom": 14.5,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name_primary"
+        ],
+        [
+          ">=",
+          [
+            "to-number",
+            [
+              "get",
+              "height"
+            ],
+            0
+          ],
+          150
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name_primary"
+        ],
+        "text-font": [
+          "IBM Plex Sans Arabic Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          [
+            "case",
+            [
+              "has",
+              "ogc_fid"
+            ],
+            10,
+            38
+          ],
+          17,
+          [
+            "case",
+            [
+              "has",
+              "ogc_fid"
+            ],
+            13,
+            38
+          ]
+        ],
+        "text-max-width": 7,
+        "text-padding": 4,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "-",
+          [
+            "to-number",
+            [
+              "get",
+              "height"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#3E4D63",
+        "text-halo-color": "#F3F8FC",
+        "text-halo-width": 2.2,
+        "text-halo-blur": 0.3,
+        "text-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.5,
+          0,
+          15.2,
+          1
+        ]
+      }
     },
     {
       "id": "places-golden-labels",
@@ -4660,12 +11687,24 @@
           ],
           "supermarket",
           "badge-supermarket",
-          "shop",
+          [
+            "shop",
+            "store",
+            "hardware",
+            "jewelry",
+            "shopping",
+            "market"
+          ],
           "badge-shop",
           "mall",
           "badge-mall",
-          "worship",
+          [
+            "worship",
+            "mosque"
+          ],
           "badge-worship",
+          "church",
+          "badge-church",
           "bakery",
           "badge-bakery",
           "restaurant",
@@ -4681,16 +11720,23 @@
           [
             "park",
             "natural",
-            "farm"
+            "farm",
+            "beach",
+            "mountain"
           ],
           "badge-park",
-          "hotel",
+          [
+            "hotel",
+            "resort"
+          ],
           "badge-hotel",
           [
             "school",
             "kindergarten"
           ],
           "badge-school",
+          "university",
+          "badge-university",
           "library",
           "badge-library",
           [
@@ -4698,26 +11744,93 @@
             "exchange"
           ],
           "badge-bank",
-          "fuel",
+          [
+            "fuel",
+            "gas_station"
+          ],
           "badge-fuel",
           [
             "government",
-            "police"
+            "police",
+            "embassy",
+            "admin"
           ],
           "badge-government",
-          "tourism",
+          [
+            "tourism",
+            "landmark",
+            "attraction",
+            "tourist_attraction",
+            "culture"
+          ],
           "badge-tourism",
-          "salon",
+          "museum",
+          "badge-museum",
+          [
+            "salon",
+            "beauty_salon",
+            "barber"
+          ],
           "badge-salon",
-          "car_service",
+          [
+            "car_service",
+            "cars",
+            "car_rental",
+            "car_showroom",
+            "spare_parts"
+          ],
           "badge-car",
           "gym",
           "badge-gym",
           [
-            "office",
+            "stadium",
+            "sports"
+          ],
+          "badge-sports",
+          "clothes",
+          "badge-clothes",
+          "electronics",
+          "badge-electronics",
+          "repair",
+          "badge-repair",
+          "parking",
+          "badge-parking",
+          [
+            "transport",
+            "transit",
+            "transportation"
+          ],
+          "badge-transit",
+          [
             "industry",
+            "factory",
+            "industrial",
+            "warehouse"
+          ],
+          "badge-industry",
+          [
+            "entertainment",
+            "events",
+            "hall"
+          ],
+          "badge-entertainment",
+          "furniture",
+          "badge-furniture",
+          "cemetery",
+          "badge-cemetery",
+          [
+            "office",
             "service",
-            "events"
+            "services",
+            "commercial",
+            "company",
+            "corporate",
+            "business",
+            "establishment",
+            "real_estate",
+            "organization",
+            "travel_agency",
+            "utility"
           ],
           "badge-office",
           "badge-generic"
@@ -4751,7 +11864,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -4762,11 +11875,35 @@
             "zoom"
           ],
           14,
-          10.5,
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            10.5,
+            38
+          ],
           16,
-          11.5,
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            11.5,
+            38
+          ],
           18,
-          13
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            13,
+            38
+          ]
         ],
         "text-max-width": 8,
         "text-padding": 3,
@@ -4803,17 +11940,31 @@
             ""
           ],
           "restaurant",
-          "#C2410C",
+          "#C3410C",
           "cafe",
           "#78350F",
           "bakery",
           "#B45309",
-          "shop",
-          "#1D4ED8",
+          [
+            "shop",
+            "store",
+            "hardware",
+            "jewelry",
+            "shopping",
+            "market"
+          ],
+          "#1D4ED9",
           "supermarket",
           "#047857",
           "mall",
-          "#6D28D9",
+          "#6D28D8",
+          [
+            "clothes",
+            "electronics"
+          ],
+          "#9C174D",
+          "furniture",
+          "#92400E",
           "hospital",
           "#BE123C",
           [
@@ -4821,34 +11972,67 @@
             "pharmacy"
           ],
           "#0E7490",
-          "worship",
-          "#0F766E",
+          [
+            "worship",
+            "mosque",
+            "church"
+          ],
+          "#10766E",
           [
             "park",
             "natural",
-            "farm"
+            "farm",
+            "beach",
+            "mountain",
+            "sports",
+            "stadium"
           ],
-          "#047857",
-          "hotel",
+          "#047856",
+          [
+            "hotel",
+            "resort"
+          ],
           "#BE185D",
           [
             "school",
             "kindergarten",
-            "library"
+            "library",
+            "university"
           ],
-          "#4338CA",
-          "fuel",
+          "#4339CA",
+          [
+            "fuel",
+            "gas_station"
+          ],
           "#0369A1",
           [
+            "parking",
+            "transport",
+            "transit",
+            "transportation"
+          ],
+          "#1D4ED9",
+          [
             "government",
-            "police"
+            "police",
+            "embassy",
+            "admin"
           ],
           "#1E3A8A",
-          "tourism",
-          "#9A3412",
+          [
+            "tourism",
+            "landmark",
+            "attraction",
+            "tourist_attraction",
+            "culture",
+            "museum"
+          ],
+          "#9A3411",
+          "entertainment",
+          "#A21CAF",
           "#4B5563"
         ],
-        "text-halo-color": "#FFFFFF",
+        "text-halo-color": "#FEFFFF",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -5076,12 +12260,18 @@
               "hospital",
               "mall",
               "worship",
+              "mosque",
               "fuel",
+              "gas_station",
               "hotel",
               "government",
               "police",
               "tourism",
-              "park"
+              "park",
+              "university",
+              "stadium",
+              "museum",
+              "embassy"
             ],
             true,
             false
@@ -5113,12 +12303,24 @@
           ],
           "supermarket",
           "badge-supermarket",
-          "shop",
+          [
+            "shop",
+            "store",
+            "hardware",
+            "jewelry",
+            "shopping",
+            "market"
+          ],
           "badge-shop",
           "mall",
           "badge-mall",
-          "worship",
+          [
+            "worship",
+            "mosque"
+          ],
           "badge-worship",
+          "church",
+          "badge-church",
           "bakery",
           "badge-bakery",
           "restaurant",
@@ -5134,16 +12336,23 @@
           [
             "park",
             "natural",
-            "farm"
+            "farm",
+            "beach",
+            "mountain"
           ],
           "badge-park",
-          "hotel",
+          [
+            "hotel",
+            "resort"
+          ],
           "badge-hotel",
           [
             "school",
             "kindergarten"
           ],
           "badge-school",
+          "university",
+          "badge-university",
           "library",
           "badge-library",
           [
@@ -5151,26 +12360,93 @@
             "exchange"
           ],
           "badge-bank",
-          "fuel",
+          [
+            "fuel",
+            "gas_station"
+          ],
           "badge-fuel",
           [
             "government",
-            "police"
+            "police",
+            "embassy",
+            "admin"
           ],
           "badge-government",
-          "tourism",
+          [
+            "tourism",
+            "landmark",
+            "attraction",
+            "tourist_attraction",
+            "culture"
+          ],
           "badge-tourism",
-          "salon",
+          "museum",
+          "badge-museum",
+          [
+            "salon",
+            "beauty_salon",
+            "barber"
+          ],
           "badge-salon",
-          "car_service",
+          [
+            "car_service",
+            "cars",
+            "car_rental",
+            "car_showroom",
+            "spare_parts"
+          ],
           "badge-car",
           "gym",
           "badge-gym",
           [
-            "office",
+            "stadium",
+            "sports"
+          ],
+          "badge-sports",
+          "clothes",
+          "badge-clothes",
+          "electronics",
+          "badge-electronics",
+          "repair",
+          "badge-repair",
+          "parking",
+          "badge-parking",
+          [
+            "transport",
+            "transit",
+            "transportation"
+          ],
+          "badge-transit",
+          [
             "industry",
+            "factory",
+            "industrial",
+            "warehouse"
+          ],
+          "badge-industry",
+          [
+            "entertainment",
+            "events",
+            "hall"
+          ],
+          "badge-entertainment",
+          "furniture",
+          "badge-furniture",
+          "cemetery",
+          "badge-cemetery",
+          [
+            "office",
             "service",
-            "events"
+            "services",
+            "commercial",
+            "company",
+            "corporate",
+            "business",
+            "establishment",
+            "real_estate",
+            "organization",
+            "travel_agency",
+            "utility"
           ],
           "badge-office",
           "badge-generic"
@@ -5204,7 +12480,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -5215,11 +12491,35 @@
             "zoom"
           ],
           14,
-          10.5,
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            10.5,
+            38
+          ],
           16,
-          11.5,
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            11.5,
+            38
+          ],
           18,
-          13
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            13,
+            38
+          ]
         ],
         "text-max-width": 8,
         "text-padding": 3,
@@ -5256,52 +12556,99 @@
             ""
           ],
           "restaurant",
-          "#C2410C",
+          "#C2420C",
           "cafe",
-          "#78350F",
+          "#78360F",
           "bakery",
-          "#B45309",
-          "shop",
-          "#1D4ED8",
+          "#B55309",
+          [
+            "shop",
+            "store",
+            "hardware",
+            "jewelry",
+            "shopping",
+            "market"
+          ],
+          "#1D4DD8",
           "supermarket",
-          "#047857",
+          "#047856",
           "mall",
-          "#6D28D9",
+          "#6D29D9",
+          [
+            "clothes",
+            "electronics"
+          ],
+          "#9D164D",
+          "furniture",
+          "#93400E",
           "hospital",
-          "#BE123C",
+          "#BE123D",
           [
             "clinic",
             "pharmacy"
           ],
           "#0E7490",
-          "worship",
+          [
+            "worship",
+            "mosque",
+            "church"
+          ],
           "#0F766E",
           [
             "park",
             "natural",
-            "farm"
+            "farm",
+            "beach",
+            "mountain",
+            "sports",
+            "stadium"
           ],
-          "#047857",
-          "hotel",
-          "#BE185D",
+          "#047858",
+          [
+            "hotel",
+            "resort"
+          ],
+          "#BD185D",
           [
             "school",
             "kindergarten",
-            "library"
+            "library",
+            "university"
           ],
-          "#4338CA",
-          "fuel",
+          "#4338CB",
+          [
+            "fuel",
+            "gas_station"
+          ],
           "#0369A1",
           [
-            "government",
-            "police"
+            "parking",
+            "transport",
+            "transit",
+            "transportation"
           ],
-          "#1E3A8A",
-          "tourism",
+          "#1D4ED8",
+          [
+            "government",
+            "police",
+            "embassy",
+            "admin"
+          ],
+          "#1E398A",
+          [
+            "tourism",
+            "landmark",
+            "attraction",
+            "tourist_attraction",
+            "culture",
+            "museum"
+          ],
           "#9A3412",
+          "entertainment",
+          "#A31CAF",
           "#4B5563"
         ],
-        "text-halo-color": "#FFFFFF",
+        "text-halo-color": "#FEFFFF",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -5326,7 +12673,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -5337,9 +12684,25 @@
             "zoom"
           ],
           15,
-          10.5,
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            10.5,
+            38
+          ],
           18,
-          13
+          [
+            "case",
+            [
+              "has",
+              "id"
+            ],
+            13,
+            38
+          ]
         ],
         "symbol-placement": "line",
         "symbol-spacing": 320,
@@ -5350,7 +12713,7 @@
       },
       "paint": {
         "text-color": "#4B5563",
-        "text-halo-color": "#FFFFFF",
+        "text-halo-color": "#FEFFFF",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -5375,7 +12738,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -5631,12 +12994,18 @@
               "hospital",
               "mall",
               "worship",
+              "mosque",
               "fuel",
+              "gas_station",
               "hotel",
               "government",
               "police",
               "tourism",
-              "park"
+              "park",
+              "university",
+              "stadium",
+              "museum",
+              "embassy"
             ],
             true,
             false
@@ -5668,12 +13037,24 @@
           ],
           "supermarket",
           "badge-supermarket",
-          "shop",
+          [
+            "shop",
+            "store",
+            "hardware",
+            "jewelry",
+            "shopping",
+            "market"
+          ],
           "badge-shop",
           "mall",
           "badge-mall",
-          "worship",
+          [
+            "worship",
+            "mosque"
+          ],
           "badge-worship",
+          "church",
+          "badge-church",
           "bakery",
           "badge-bakery",
           "restaurant",
@@ -5689,16 +13070,23 @@
           [
             "park",
             "natural",
-            "farm"
+            "farm",
+            "beach",
+            "mountain"
           ],
           "badge-park",
-          "hotel",
+          [
+            "hotel",
+            "resort"
+          ],
           "badge-hotel",
           [
             "school",
             "kindergarten"
           ],
           "badge-school",
+          "university",
+          "badge-university",
           "library",
           "badge-library",
           [
@@ -5706,26 +13094,93 @@
             "exchange"
           ],
           "badge-bank",
-          "fuel",
+          [
+            "fuel",
+            "gas_station"
+          ],
           "badge-fuel",
           [
             "government",
-            "police"
+            "police",
+            "embassy",
+            "admin"
           ],
           "badge-government",
-          "tourism",
+          [
+            "tourism",
+            "landmark",
+            "attraction",
+            "tourist_attraction",
+            "culture"
+          ],
           "badge-tourism",
-          "salon",
+          "museum",
+          "badge-museum",
+          [
+            "salon",
+            "beauty_salon",
+            "barber"
+          ],
           "badge-salon",
-          "car_service",
+          [
+            "car_service",
+            "cars",
+            "car_rental",
+            "car_showroom",
+            "spare_parts"
+          ],
           "badge-car",
           "gym",
           "badge-gym",
           [
-            "office",
+            "stadium",
+            "sports"
+          ],
+          "badge-sports",
+          "clothes",
+          "badge-clothes",
+          "electronics",
+          "badge-electronics",
+          "repair",
+          "badge-repair",
+          "parking",
+          "badge-parking",
+          [
+            "transport",
+            "transit",
+            "transportation"
+          ],
+          "badge-transit",
+          [
             "industry",
+            "factory",
+            "industrial",
+            "warehouse"
+          ],
+          "badge-industry",
+          [
+            "entertainment",
+            "events",
+            "hall"
+          ],
+          "badge-entertainment",
+          "furniture",
+          "badge-furniture",
+          "cemetery",
+          "badge-cemetery",
+          [
+            "office",
             "service",
-            "events"
+            "services",
+            "commercial",
+            "company",
+            "corporate",
+            "business",
+            "establishment",
+            "real_estate",
+            "organization",
+            "travel_agency",
+            "utility"
           ],
           "badge-office",
           "badge-generic"
@@ -5759,7 +13214,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -5770,11 +13225,35 @@
             "zoom"
           ],
           14,
-          10.5,
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            10.5,
+            38
+          ],
           16,
-          11.5,
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            11.5,
+            38
+          ],
           18,
-          13
+          [
+            "case",
+            [
+              "has",
+              "name"
+            ],
+            13,
+            38
+          ]
         ],
         "text-max-width": 8,
         "text-padding": 3,
@@ -5811,50 +13290,97 @@
             ""
           ],
           "restaurant",
-          "#C2410C",
+          "#C1410C",
           "cafe",
-          "#78350F",
+          "#78340F",
           "bakery",
-          "#B45309",
-          "shop",
+          "#B35309",
+          [
+            "shop",
+            "store",
+            "hardware",
+            "jewelry",
+            "shopping",
+            "market"
+          ],
           "#1D4ED8",
           "supermarket",
           "#047857",
           "mall",
-          "#6D28D9",
+          "#6E28D9",
+          [
+            "clothes",
+            "electronics"
+          ],
+          "#9D184D",
+          "furniture",
+          "#92400E",
           "hospital",
-          "#BE123C",
+          "#BE123D",
           [
             "clinic",
             "pharmacy"
           ],
-          "#0E7490",
-          "worship",
+          "#0F7490",
+          [
+            "worship",
+            "mosque",
+            "church"
+          ],
           "#0F766E",
           [
             "park",
             "natural",
-            "farm"
+            "farm",
+            "beach",
+            "mountain",
+            "sports",
+            "stadium"
           ],
-          "#047857",
-          "hotel",
-          "#BE185D",
+          "#047757",
+          [
+            "hotel",
+            "resort"
+          ],
+          "#BF185D",
           [
             "school",
             "kindergarten",
-            "library"
+            "library",
+            "university"
           ],
-          "#4338CA",
-          "fuel",
-          "#0369A1",
+          "#4338CB",
+          [
+            "fuel",
+            "gas_station"
+          ],
+          "#0369A2",
+          [
+            "parking",
+            "transport",
+            "transit",
+            "transportation"
+          ],
+          "#1D4DD8",
           [
             "government",
-            "police"
+            "police",
+            "embassy",
+            "admin"
           ],
           "#1E3A8A",
-          "tourism",
+          [
+            "tourism",
+            "landmark",
+            "attraction",
+            "tourist_attraction",
+            "culture",
+            "museum"
+          ],
           "#9A3412",
-          "#4B5563"
+          "entertainment",
+          "#A21CAF",
+          "#4B5562"
         ],
         "text-halo-color": "#FFFFFF",
         "text-halo-width": 2.4,
@@ -5897,7 +13423,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -5925,7 +13451,7 @@
       },
       "paint": {
         "text-color": "#2D3748",
-        "text-halo-color": "#FFFFFF",
+        "text-halo-color": "#FEFFFF",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -5980,7 +13506,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": 11,
         "text-offset": [
@@ -5992,7 +13518,7 @@
       },
       "paint": {
         "text-color": "#CC2233",
-        "text-halo-color": "#FFFFFF",
+        "text-halo-color": "#FEFFFF",
         "text-halo-width": 2.4,
         "text-halo-blur": 0.3
       }
@@ -6081,6 +13607,32 @@
             true,
             false
           ]
+        ],
+        [
+          "!",
+          [
+            "all",
+            [
+              "==",
+              [
+                "get",
+                "leisure"
+              ],
+              "nature_reserve"
+            ],
+            [
+              ">",
+              [
+                "to-number",
+                [
+                  "get",
+                  "way_area"
+                ],
+                0
+              ],
+              2000000000.0
+            ]
+          ]
         ]
       ],
       "layout": {
@@ -6097,7 +13649,7 @@
           ""
         ],
         "text-font": [
-          "Noto Sans Medium"
+          "IBM Plex Sans Arabic Regular"
         ],
         "text-size": [
           "interpolate",
@@ -6196,13 +13748,13 @@
           [
             "literal",
             [
-              "Noto Sans Bold"
+              "IBM Plex Sans Arabic Bold"
             ]
           ],
           [
             "literal",
             [
-              "Noto Sans Medium"
+              "IBM Plex Sans Arabic SemiBold"
             ]
           ]
         ],
@@ -6284,13 +13836,13 @@
             "place"
           ],
           "city",
-          "#111827",
+          "#111826",
           "town",
           "#1F2937",
           "village",
           "#374151",
           "suburb",
-          "#4B5563",
+          "#4A5563",
           "#6B7280"
         ],
         "text-halo-color": "#FFFFFF",
@@ -6298,5 +13850,24 @@
         "text-halo-blur": 0.3
       }
     }
-  ]
+  ],
+  "light": {
+    "anchor": "viewport",
+    "position": [
+      1.15,
+      200,
+      60
+    ],
+    "color": "#FFFFFF",
+    "intensity": 0.3
+  },
+  "sky": {
+    "sky-color": "#BCD8EC",
+    "horizon-color": "#F7ECD8",
+    "fog-color": "#F4F1EA",
+    "sky-horizon-blend": 0.55,
+    "horizon-fog-blend": 0.7,
+    "fog-ground-blend": 0.35
+  },
+  "sprite": "https://map.intaleqapp.com/sprite-sdk"
 }
