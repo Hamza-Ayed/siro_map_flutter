@@ -2,11 +2,11 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'package:siro_gl/siro_gl.dart' as mgl;
 import 'siro_map_controller.dart';
 import 'offline_service.dart';
 import 'telemetry_service.dart';
+import 'style_loader.dart';
 import 'models/geometry.dart';
 import 'models/types.dart';
 
@@ -137,6 +137,10 @@ class SiroMap extends StatefulWidget {
   final MinMaxZoomPreference minMaxZoomPreference;
   final CameraTargetBounds cameraTargetBounds;
 
+  /// Replaces the downloader of remote styles in tests.
+  @visibleForTesting
+  static SiroStyleLoader? debugStyleLoader;
+
   @override
   State<SiroMap> createState() => _SiroMapState();
 }
@@ -148,6 +152,9 @@ class _SiroMapState extends State<SiroMap> {
   bool _isLoadingStyle = true;
   bool _isNativeStyleLoaded = false;
 
+  /// Bumped on every style request; a slower, older request is discarded.
+  int _styleRequest = 0;
+
   @override
   void initState() {
     super.initState();
@@ -158,105 +165,85 @@ class _SiroMapState extends State<SiroMap> {
   }
 
   Future<void> _loadStyle() async {
+    final request = ++_styleRequest;
+    bool isStale() => !mounted || request != _styleRequest;
     try {
       final url = _resolvedStyleUrl;
       print("🔥 [SiroMap] Resolving style: $url");
 
-      if (url.startsWith('{')) {
-        _styleString = url;
-      } else if (url.startsWith('asset://') || url.startsWith('assets/') || (url.endsWith('.json') && !url.startsWith('http'))) {
-        final assetPath = url.replaceFirst('asset://', '');
-        try {
-          _styleString = await rootBundle.loadString(assetPath);
-          print("🔥 [SiroMap] Style loaded from asset string: ${assetPath.split('/').last}");
-        } catch (_) {
-          try {
-            _styleString = await rootBundle.loadString('packages/siro_map/$assetPath');
-            print("🔥 [SiroMap] Style loaded from package asset: packages/siro_map/$assetPath");
-          } catch (_) {
-            try {
-              _styleString = await rootBundle.loadString('packages/siro_map/$assetPath');
-              print("🔥 [SiroMap] Style loaded from package asset: packages/siro_map/$assetPath");
-            } catch (e) {
-              print("❌ [SiroMap] Asset load failed: $e");
-              _styleString = url;
-            }
-          }
+      final isRemote = url.startsWith('http://') || url.startsWith('https://');
+      final wantsSatellite = widget.mapType == SiroMapType.satellite ||
+          url.contains('theme=satellite');
+
+      if (isRemote) {
+        // `theme=satellite` API links are served by the published hybrid style.
+        final remote =
+            wantsSatellite ? _serverStyle('style-satellite.json') : url;
+        final loader = SiroMap.debugStyleLoader ?? SiroStyleLoader();
+        await for (final style in loader.resolve(
+          remote,
+          fallback: () => _bundledStyle(_fallbackAsset(remote)),
+          isCancelled: isStale,
+        )) {
+          if (isStale()) return;
+          print("🔥 [SiroMap] Applying style (${style.length} bytes)");
+          _applyStyle(style);
         }
-      } else if (url.startsWith('file://')) {
-        final filePath = url.replaceFirst('file://', '');
-        final file = File(filePath);
-        if (await file.exists()) {
-          _styleString = await file.readAsString();
-          print("🔥 [SiroMap] Style loaded from local file: $filePath");
-        } else {
-          _styleString = url;
-        }
-      } else if (url.startsWith('http://') || url.startsWith('https://')) {
-        // If satellite theme requested, use bundled ESRI Satellite hybrid style directly
-        if (widget.mapType == SiroMapType.satellite || url.contains('theme=satellite')) {
-          try {
-            _styleString = await rootBundle.loadString('packages/siro_map/assets/style-satellite.json');
-            print("🛰️ [SiroMap] Loaded bundled ESRI Satellite hybrid style successfully");
-            return;
-          } catch (_) {
-            try {
-              _styleString = await rootBundle.loadString('assets/style-satellite.json');
-              print("🛰️ [SiroMap] Loaded local ESRI Satellite hybrid style successfully");
-              return;
-            } catch (_) {}
-          }
-        }
-        if (widget.mapType == SiroMapType.terrain || url.contains('terrain')) {
-          try {
-            _styleString = await rootBundle.loadString('packages/siro_map/assets/style-3d-terrain.json');
-            print("🏔️ [SiroMap] Loaded bundled 3D Terrain style successfully");
-            return;
-          } catch (_) {
-            try {
-              _styleString = await rootBundle.loadString('assets/style-3d-terrain.json');
-              print("🏔️ [SiroMap] Loaded local 3D Terrain style successfully");
-              return;
-            } catch (_) {}
-          }
-        }
-        try {
-          final res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 4));
-          if (res.statusCode == 200 && res.body.trim().startsWith('{')) {
-            _styleString = res.body;
-            print("🔥 [SiroMap] Pre-fetched remote style JSON (${res.body.length} bytes)");
-          } else {
-            _styleString = url;
-          }
-        } catch (netErr) {
-          print("⚠️ [SiroMap] Direct HTTP fetch failed ($netErr), attempting bundled fallback");
-          try {
-            final fallback = (widget.mapType == SiroMapType.satellite || url.contains('theme=satellite'))
-                ? 'packages/siro_map/assets/style-satellite.json'
-                : (widget.mapType == SiroMapType.terrain || url.contains('terrain'))
-                    ? 'packages/siro_map/assets/style-3d-terrain.json'
-                    : 'packages/siro_map/assets/style.json';
-            _styleString = await rootBundle.loadString(fallback);
-            print("🔥 [SiroMap] Loaded bundled offline fallback style successfully: $fallback");
-          } catch (_) {
-            _styleString = url;
-          }
-        }
-      } else {
-        // Fallback: try rootBundle first
-        try {
-          _styleString = await rootBundle.loadString(url);
-          print("🔥 [SiroMap] Style loaded from rootBundle fallback: $url");
-        } catch (_) {
-          _styleString = url;
-        }
+        return;
       }
+
+      final style = await _localStyle(url);
+      if (!isStale()) _applyStyle(style);
     } catch (e) {
       print("❌ [SiroMap] Failed to load style: $e");
-      _styleString = 'about:blank';
-    } finally {
-      if (mounted) {
-        setState(() => _isLoadingStyle = false);
+      if (!isStale() && _styleString == null) _applyStyle('about:blank');
+    }
+  }
+
+  void _applyStyle(String style) {
+    setState(() {
+      // A different style drops the native overlays until it has loaded.
+      if (style != _styleString) _isNativeStyleLoaded = false;
+      _styleString = style;
+      _isLoadingStyle = false;
+    });
+  }
+
+  /// The basic bundled style closest to [url], for a start with no network.
+  String _fallbackAsset(String url) {
+    if (url.contains('satellite')) return 'style-satellite.json';
+    if (widget.mapType == SiroMapType.terrain || url.contains('terrain')) {
+      return 'style-3d-terrain.json';
+    }
+    final isDark = url.contains('dark') ||
+        url.contains('night') ||
+        url.contains('obsidian');
+    return isDark ? 'style_dark.json' : 'style.json';
+  }
+
+  Future<String> _bundledStyle(String name) async {
+    try {
+      return await rootBundle.loadString('packages/siro_map/assets/$name');
+    } catch (_) {
+      return rootBundle.loadString('assets/$name');
+    }
+  }
+
+  /// Raw JSON, asset path or local file.
+  Future<String> _localStyle(String url) async {
+    if (url.startsWith('{')) return url;
+    if (url.startsWith('file://')) {
+      final file = File(url.replaceFirst('file://', ''));
+      return await file.exists() ? await file.readAsString() : url;
+    }
+    final assetPath = url.replaceFirst('asset://', '');
+    try {
+      return await rootBundle.loadString(assetPath);
+    } catch (_) {
+      try {
+        return await rootBundle.loadString('packages/siro_map/$assetPath');
+      } catch (_) {
+        return url;
       }
     }
   }
@@ -267,7 +254,6 @@ class _SiroMapState extends State<SiroMap> {
 
     if (oldWidget.mapType != widget.mapType ||
         oldWidget.styleUrl != widget.styleUrl) {
-      _isNativeStyleLoaded = false;
       _loadStyle();
     }
 
@@ -283,14 +269,22 @@ class _SiroMapState extends State<SiroMap> {
 
   String get _resolvedStyleUrl {
     if (widget.styleUrl != null) return widget.styleUrl!;
-    // Default to local assets for instant loading and 100% offline support (as in Siro Rider)
+    // The full map design is served by Siro; the package only carries a basic
+    // map for a first start without a connection.
     return switch (widget.mapType) {
-      SiroMapType.normal => 'asset://packages/siro_map/assets/style_dark.json',
-      SiroMapType.light => 'asset://packages/siro_map/assets/style.json',
-      SiroMapType.satellite => 'asset://packages/siro_map/assets/style-satellite.json',
-      SiroMapType.terrain => 'asset://packages/siro_map/assets/style-3d-terrain.json',
+      SiroMapType.normal => _serverStyle('style-dark.json'),
+      SiroMapType.light => _serverStyle('style.json'),
+      SiroMapType.satellite => _serverStyle('style-satellite.json'),
+      SiroMapType.terrain => _serverStyle('style-3d-terrain.json'),
       SiroMapType.none => 'about:blank',
     };
+  }
+
+  String _serverStyle(String name) {
+    final key = widget.apiKey.isEmpty
+        ? ''
+        : '?api_key=${Uri.encodeQueryComponent(widget.apiKey)}';
+    return 'https://map-saas.intaleqapp.com/$name$key';
   }
 
   Future<void> _onMapCreated(mgl.SiroMapController rawCtrl) async {

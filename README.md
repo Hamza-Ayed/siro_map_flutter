@@ -20,7 +20,7 @@ A high-performance **drop-in replacement for `google_maps_flutter`** backed by M
 
 ```yaml
 dependencies:
-  siro_map: ^1.2.0
+  siro_map: ^1.3.0
 ```
 
 ---
