@@ -1,3 +1,8 @@
+## 1.4.0 (2026-12-25)
+
+- **Faster startup & compact style cache:** Optimized local map style storage and skipped redundant startup parsing for faster map initialization.
+- **Conditional style refresh:** Reduced unnecessary network requests on startup with periodic ETag validation.
+
 ## 1.3.0 (2026-12-14)
 
 - **The map design now comes from the Siro server.** The package no longer carries the full styles; the default for every `mapType` is the published style, fetched with your API key.

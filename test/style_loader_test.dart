@@ -22,11 +22,15 @@ void main() {
   SiroStyleLoader loader(
     Future<http.Response> Function(http.Request) handler, {
     Duration firstWait = const Duration(seconds: 5),
+    Duration checkInterval = Duration.zero,
+    DateTime Function()? now,
   }) =>
       SiroStyleLoader(
         client: MockClient(handler),
         cacheDirectory: () async => dir,
         firstWait: firstWait,
+        checkInterval: checkInterval,
+        now: now,
         retryDelays: const [Duration(milliseconds: 10)],
       );
 
@@ -75,6 +79,43 @@ void main() {
     final l = loader((_) async => http.Response('{"error":"x"}', 200));
     expect(await resolve(l), [style('bundled')]);
     expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+  });
+
+  test('skips server check for 4 days, then refreshes via ETag', () async {
+    var clock = DateTime(2026, 12, 25, 10, 0);
+    var calls = 0;
+    final l = loader(
+      (req) async {
+        calls++;
+        if (req.headers['If-None-Match'] == '"v1"') {
+          return http.Response('', 304);
+        }
+        return http.Response(style('v1'), 200, headers: {'etag': '"v1"'});
+      },
+      checkInterval: const Duration(days: 4),
+      now: () => clock,
+    );
+
+    expect(await resolve(l), [style('v1')]);
+    expect(calls, 1);
+
+    // Day 2: still within 4 days -> zero network calls.
+    clock = clock.add(const Duration(days: 2));
+    expect(await resolve(l), [style('v1')]);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(calls, 1);
+
+    // Day 4: checks server with If-None-Match -> 304 updates timestamp.
+    clock = clock.add(const Duration(days: 2));
+    expect(await resolve(l), [style('v1')]);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(calls, 2);
+
+    // Stored file on disk is compressed/encrypted, not plain JSON.
+    final files = dir.listSync(recursive: true).whereType<File>().toList();
+    expect(files.length, 1);
+    final raw = files.single.readAsBytesSync();
+    expect(String.fromCharCodes(raw).contains('"layers"'), isFalse);
   });
 
   testWidgets('a slow older theme never overwrites the newer one', (tester) async {
