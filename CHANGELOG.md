@@ -1,3 +1,7 @@
+## 1.5.0 (2026-12-25)
+
+- **Aligned SDK release:** Unified versioning across Flutter, Android, and iOS SDKs with compact style caching and conditional refresh improvements.
+
 ## 1.4.0 (2026-12-25)
 
 - **Faster startup & compact style cache:** Optimized local map style storage and skipped redundant startup parsing for faster map initialization.
